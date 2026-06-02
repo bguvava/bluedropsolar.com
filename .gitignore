@@ -46,3 +46,12 @@ desktop.ini
 # *.mp4
 # *.mov
 # *.pdf
+
+# Sensitive/Private Files and Folders
+.github/contact-foms/
+.github/bluedropsolar.pdf
+.github/bluedropsolar.com.docx
+.github/issues01.md
+.github/promptset
+.github/v1/.github/
+.github/v1/docs/
