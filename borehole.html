@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borehole Cost Estimator | Bluedrop Solar & Irrigation Zimbabwe</title>
+  <meta name="description" content="Free borehole cost estimator for Zimbabwe. Configure drilling depth, casing, pump, and tank to get a live itemised quote. Export PDF or send via WhatsApp.">
+  <link rel="canonical" href="https://www.bluedropsolutions.co.zw/borehole.html">
+  <link rel="icon" type="image/png" href="assets/img/logo/official-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .page-hero { background:var(--grad-hero); padding:10rem 0 5rem; position:relative; overflow:hidden; }
+    .page-hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:60px; background:var(--off-white); clip-path:ellipse(60% 100% at 50% 100%); }
+    .page-hero-inner { text-align:center; position:relative; z-index:1; }
+    .breadcrumb { display:flex; align-items:center; gap:0.5rem; justify-content:center; color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:1rem; }
+    .breadcrumb a { color:rgba(255,255,255,0.5); } .breadcrumb a:hover { color:var(--green-light); } .breadcrumb i { font-size:0.65rem; }
+    .page-hero-title { font-size:clamp(2rem,5vw,3.5rem); font-weight:800; color:var(--white); margin-bottom:1rem; }
+    .page-hero-desc { color:rgba(255,255,255,0.7); font-size:1.05rem; max-width:560px; margin:0 auto; }
+
+    .bh-layout { display:grid; grid-template-columns:1fr 400px; gap:2rem; align-items:start; }
+    .bh-config { background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--card-border); box-shadow:var(--shadow-sm); padding:2rem; }
+    .bh-results { background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--card-border); box-shadow:var(--shadow-sm); padding:2rem; position:sticky; top:100px; }
+
+    .config-section { margin-bottom:2rem; }
+    .config-section h3 { font-size:1rem; font-weight:700; margin-bottom:1rem; display:flex; align-items:center; gap:0.6rem; padding-bottom:0.6rem; border-bottom:1px solid var(--card-border); }
+    .config-section h3 i { color:var(--blue); }
+    .config-section h3 .section-num { background:var(--blue); color:#fff; width:22px; height:22px; border-radius:50%; font-size:0.72rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+    .option-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+    .option-btn {
+      border:1.5px solid var(--card-border); border-radius:10px; padding:0.75rem 1rem;
+      background:var(--off-white); cursor:pointer; transition:var(--transition); text-align:left;
+    }
+    .option-btn.selected { border-color:var(--blue); background:rgba(26,115,232,0.06); }
+    .option-btn .opt-name { font-size:0.88rem; font-weight:600; display:block; margin-bottom:0.2rem; }
+    .option-btn .opt-price { font-size:0.82rem; color:var(--blue); font-family:var(--font-mono); font-weight:600; }
+    .option-btn:hover { border-color:var(--blue); }
+
+    /* Slider */
+    .depth-slider-wrap { margin-bottom:0.75rem; }
+    .depth-display { font-size:2rem; font-weight:800; font-family:var(--font-mono); color:var(--near-black); margin-bottom:0.5rem; }
+    .depth-display span { font-size:1rem; color:var(--gray); font-weight:400; }
+    input[type=range] {
+      width:100%; -webkit-appearance:none; appearance:none; height:6px;
+      background:linear-gradient(90deg,var(--blue) 0%,var(--card-border) 0%); border-radius:3px; outline:none;
+    }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--blue); cursor:pointer; box-shadow:0 2px 8px rgba(26,115,232,0.35); }
+    input[type=range]::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:var(--blue); cursor:pointer; border:none; }
+    .slider-labels { display:flex; justify-content:space-between; font-size:0.75rem; color:var(--gray); margin-top:0.4rem; }
+
+    /* Toggle location */
+    .location-toggle { display:flex; gap:0; border:1.5px solid var(--card-border); border-radius:10px; overflow:hidden; }
+    .loc-btn { flex:1; padding:0.65rem; background:var(--off-white); border:none; cursor:pointer; font-weight:600; font-size:0.88rem; transition:var(--transition); }
+    .loc-btn.active { background:var(--blue); color:#fff; }
+
+    /* Checkbox options */
+    .check-option { display:flex; align-items:center; gap:0.75rem; padding:0.75rem 1rem; border:1.5px solid var(--card-border); border-radius:10px; cursor:pointer; transition:var(--transition); margin-bottom:0.5rem; }
+    .check-option:hover { border-color:var(--blue); }
+    .check-option input[type=checkbox] { width:18px; height:18px; accent-color:var(--blue); flex-shrink:0; }
+    .check-option .opt-info { flex:1; }
+    .check-option .opt-name { font-size:0.88rem; font-weight:600; display:block; }
+    .check-option .opt-price { font-size:0.82rem; color:var(--blue); font-family:var(--font-mono); }
+
+    /* Results table */
+    .res-table { width:100%; border-collapse:collapse; font-size:0.88rem; margin-bottom:1rem; }
+    .res-table tr { border-bottom:1px solid var(--card-border); }
+    .res-table tr:last-child { border-bottom:none; }
+    .res-table td { padding:0.6rem 0; }
+    .res-table td:last-child { text-align:right; font-family:var(--font-mono); font-weight:600; color:var(--near-black); }
+    .res-table .category-row td { font-weight:700; color:var(--gray); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; padding-top:1rem; }
+    .res-total { display:flex; justify-content:space-between; align-items:center; padding:1rem; background:var(--near-black); border-radius:10px; margin-bottom:1.25rem; }
+    .res-total span { color:rgba(255,255,255,0.7); font-size:0.88rem; }
+    .res-total strong { color:var(--white); font-family:var(--font-mono); font-size:1.5rem; font-weight:800; }
+
+    .btn-pdf { display:flex; align-items:center; justify-content:center; gap:0.6rem; background:var(--off-white); border:1.5px solid var(--card-border); color:var(--near-black); border-radius:50px; padding:0.75rem 1.25rem; font-size:0.9rem; font-weight:600; cursor:pointer; width:100%; margin-top:0.75rem; transition:var(--transition); }
+    .btn-pdf:hover { border-color:var(--green-dark); color:var(--green-dark); background:rgba(46,125,50,0.05); }
+    .btn-wa-bh { display:flex; align-items:center; justify-content:center; gap:0.6rem; background:#25D366; color:#fff; border:none; border-radius:50px; padding:0.85rem 1.25rem; font-size:0.95rem; font-weight:600; cursor:pointer; width:100%; box-shadow:0 4px 16px rgba(37,211,102,0.3); transition:var(--transition); text-decoration:none; }
+    .btn-wa-bh:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,0.45); }
+
+    @media (max-width:900px) { .bh-layout { grid-template-columns:1fr; } .bh-results { position:static; } }
+    @media (max-width:480px) { .option-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="page-loader" role="status"><img src="assets/img/water-drop.gif" alt="Loading..." width="80" height="80"><p>Bluedrop &mdash; Loading&hellip;</p></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="assets/img/logo/official-logo2.png" alt="Bluedrop Solar & Irrigation" width="200" height="40"></a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-link dropdown-toggle">Services <i class="fa-solid fa-chevron-down chevron"></i></button>
+        <ul class="dropdown-menu">
+          <li><a href="services/solar.html" class="dropdown-item"><i class="fa-solid fa-sun"></i> Solar Systems</a></li>
+          <li><a href="services/borehole.html" class="dropdown-item"><i class="fa-solid fa-droplet"></i> Borehole &amp; Water</a></li>
+          <li><a href="services/irrigation.html" class="dropdown-item"><i class="fa-solid fa-seedling"></i> Irrigation Systems</a></li>
+          <li class="dropdown-divider"></li>
+          <li><a href="services.html" class="dropdown-item"><i class="fa-solid fa-grid-2"></i> All Services</a></li>
+        </ul>
+      </li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-link dropdown-toggle">Resources <i class="fa-solid fa-chevron-down chevron"></i></button>
+        <ul class="dropdown-menu">
+          <li><a href="solar.html" class="dropdown-item"><i class="fa-solid fa-calculator"></i> Solar Calculator</a></li>
+          <li><a href="borehole.html" class="dropdown-item"><i class="fa-solid fa-file-invoice-dollar"></i> Borehole Estimator</a></li>
+          <li class="dropdown-divider"></li>
+          <li><a href="news/index.html" class="dropdown-item"><i class="fa-solid fa-newspaper"></i> Blog &amp; News</a></li>
+        </ul>
+      </li>
+      <li><a href="news/index.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download class="nav-link nav-cta">Download Profile</a></li>
+    </ul>
+    <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner" data-aos="fade-up">
+        <nav class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="#">Resources</a><i class="fa-solid fa-chevron-right"></i><span>Borehole Estimator</span></nav>
+        <h1 class="page-hero-title"><i class="fa-solid fa-droplet" style="color:var(--green-light)"></i> Borehole Cost Estimator</h1>
+        <p class="page-hero-desc">Configure your borehole project step by step and get a live itemised cost estimate. Export a branded PDF or send via WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:5rem 0; background:var(--off-white);">
+    <div class="container">
+      <div class="bh-layout">
+
+        <!-- Configuration Panel -->
+        <div class="bh-config" data-aos="fade-right">
+
+          <!-- 1. Survey -->
+          <div class="config-section">
+            <h3><span class="section-num">1</span><i class="fa-solid fa-magnifying-glass-location"></i> Hydrogeological Survey</h3>
+            <div class="option-grid" id="survey-options" role="radiogroup" aria-label="Select survey type">
+              <button class="option-btn selected" data-value="100" data-label="Basic Resistivity Survey" aria-pressed="true">
+                <span class="opt-name">Basic Resistivity Survey</span>
+                <span class="opt-price">$100</span>
+              </button>
+              <button class="option-btn" data-value="380" data-label="Resistivity + Remote Sensing" aria-pressed="false">
+                <span class="opt-name">Resistivity + Remote Sensing</span>
+                <span class="opt-price">$380</span>
+              </button>
+              <button class="option-btn" data-value="550" data-label="Resistivity Survey + VES" aria-pressed="false">
+                <span class="opt-name">Resistivity Survey + VES</span>
+                <span class="opt-price">$550</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Drilling Depth -->
+          <div class="config-section">
+            <h3><span class="section-num">2</span><i class="fa-solid fa-ruler-vertical"></i> Drilling Depth</h3>
+            <div class="depth-slider-wrap">
+              <div class="depth-display"><span id="depth-val">40</span><span>m</span></div>
+              <input type="range" id="depth-slider" min="40" max="250" step="5" value="40" aria-label="Drilling depth in metres">
+              <div class="slider-labels"><span>40m</span><span>250m</span></div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--gray);">Base price: $900 at 40m. +$150 per additional 5m.</p>
+          </div>
+
+          <!-- 3. Casing -->
+          <div class="config-section">
+            <h3><span class="section-num">3</span><i class="fa-solid fa-pipe"></i> Casing Type</h3>
+            <div class="option-grid" id="casing-options" role="radiogroup" aria-label="Select casing type">
+              <button class="option-btn selected" data-value="5" data-label="uPVC Class 6 Standard" aria-pressed="true">
+                <span class="opt-name">uPVC Class 6 Standard</span>
+                <span class="opt-price">$5 / m</span>
+              </button>
+              <button class="option-btn" data-value="30" data-label="uPVC Class 6 Double Casing" aria-pressed="false">
+                <span class="opt-name">uPVC Class 6 Double</span>
+                <span class="opt-price">$30 / m</span>
+              </button>
+              <button class="option-btn" data-value="10" data-label="uPVC Class 9/10 Standard" aria-pressed="false">
+                <span class="opt-name">uPVC Class 9/10 Standard</span>
+                <span class="opt-price">$10 / m</span>
+              </button>
+              <button class="option-btn" data-value="45" data-label="uPVC Class 9/10 Double" aria-pressed="false">
+                <span class="opt-name">uPVC Class 9/10 Double</span>
+                <span class="opt-price">$45 / m</span>
+              </button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--gray);margin-top:0.6rem;"><i class="fa-solid fa-info-circle" style="color:var(--blue)"></i> Casing is calculated for a maximum of 25m regardless of drilling depth.</p>
+          </div>
+
+          <!-- 4. Pump -->
+          <div class="config-section">
+            <h3><span class="section-num">4</span><i class="fa-solid fa-pump"></i> Pump Type</h3>
+            <div class="option-grid" id="pump-options" role="radiogroup" aria-label="Select pump type">
+              <button class="option-btn selected" data-value="225" data-label="DC Submersible Pump" aria-pressed="true">
+                <span class="opt-name">DC Submersible</span>
+                <span class="opt-price">$100–$350 (avg $225)</span>
+              </button>
+              <button class="option-btn" data-value="300" data-label="AC Submersible Pump" aria-pressed="false">
+                <span class="opt-name">AC Submersible</span>
+                <span class="opt-price">$150–$450 (avg $300)</span>
+              </button>
+              <button class="option-btn" data-value="255" data-label="Booster Pump" aria-pressed="false">
+                <span class="opt-name">Booster Pump</span>
+                <span class="opt-price">$130–$380 (avg $255)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Water Tank -->
+          <div class="config-section">
+            <h3><span class="section-num">5</span><i class="fa-solid fa-tank-water"></i> Water Tank</h3>
+            <div class="option-grid" id="tank-options" role="radiogroup" aria-label="Select water tank size">
+              <button class="option-btn" data-value="0" data-label="No Tank" aria-pressed="false">
+                <span class="opt-name">No Tank</span>
+                <span class="opt-price">$0</span>
+              </button>
+              <button class="option-btn selected" data-value="450" data-label="2,500L Tank + Stand" aria-pressed="true">
+                <span class="opt-name">2,500L + Stand</span>
+                <span class="opt-price">$450</span>
+              </button>
+              <button class="option-btn" data-value="750" data-label="5,000L Tank + Stand" aria-pressed="false">
+                <span class="opt-name">5,000L + Stand</span>
+                <span class="opt-price">$750</span>
+              </button>
+              <button class="option-btn" data-value="1750" data-label="10,000L Tank + Stand" aria-pressed="false">
+                <span class="opt-name">10,000L + Stand</span>
+                <span class="opt-price">$1,750</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6. Additional Services -->
+          <div class="config-section">
+            <h3><span class="section-num">6</span><i class="fa-solid fa-list-check"></i> Additional Services</h3>
+            <label class="check-option">
+              <input type="checkbox" id="water-test" value="120">
+              <div class="opt-info">
+                <span class="opt-name">Water Quality Testing</span>
+                <span class="opt-price">+$120</span>
+              </div>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" id="permit" value="80">
+              <div class="opt-info">
+                <span class="opt-name">Drilling Permit Assistance</span>
+                <span class="opt-price">+$80</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- 7. Location -->
+          <div class="config-section">
+            <h3><span class="section-num">7</span><i class="fa-solid fa-location-dot"></i> Location Type</h3>
+            <div class="location-toggle" role="group" aria-label="Select location type">
+              <button class="loc-btn active" id="loc-urban" aria-pressed="true">Urban / Peri-urban</button>
+              <button class="loc-btn" id="loc-rural" aria-pressed="false">Rural</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--gray);margin-top:0.6rem;" id="location-note">Urban: standard mobilisation costs included.</p>
+          </div>
+
+        </div>
+
+        <!-- Results Panel -->
+        <div class="bh-results" data-aos="fade-left" id="bh-results-panel">
+          <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:0.25rem;"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--blue);margin-right:0.5rem"></i>Live Cost Breakdown</h2>
+          <p style="color:var(--gray);font-size:0.85rem;margin-bottom:1.25rem;">Updates instantly as you configure.</p>
+
+          <table class="res-table" id="res-table" aria-label="Borehole cost breakdown">
+            <tbody>
+              <tr class="category-row"><td colspan="2">Survey</td></tr>
+              <tr><td id="r-survey-name">Basic Resistivity Survey</td><td id="r-survey-price">$100</td></tr>
+              <tr class="category-row"><td colspan="2">Drilling</td></tr>
+              <tr><td id="r-drill-name">Drilling (40m)</td><td id="r-drill-price">$900</td></tr>
+              <tr class="category-row"><td colspan="2">Casing</td></tr>
+              <tr><td id="r-casing-name">uPVC Class 6 Standard (40m)</td><td id="r-casing-price">$200</td></tr>
+              <tr class="category-row"><td colspan="2">Pump</td></tr>
+              <tr><td id="r-pump-name">DC Submersible Pump</td><td id="r-pump-price">$225</td></tr>
+              <tr class="category-row"><td colspan="2">Water Tank</td></tr>
+              <tr><td id="r-tank-name">2,500L Tank + Stand</td><td id="r-tank-price">$450</td></tr>
+              <tr class="category-row" id="extras-row" style="display:none"><td colspan="2">Additional Services</td></tr>
+              <tr id="r-watertest-row" style="display:none"><td>Water Quality Testing</td><td>$120</td></tr>
+              <tr id="r-permit-row" style="display:none"><td>Drilling Permit Assistance</td><td>$80</td></tr>
+              <tr class="category-row"><td colspan="2">Location</td></tr>
+              <tr><td id="r-location-name">Urban Mobilisation</td><td id="r-location-price">$0</td></tr>
+            </tbody>
+          </table>
+
+          <div class="res-total">
+            <span>Estimated Total (USD)</span>
+            <strong id="r-grand-total">$1,875</strong>
+          </div>
+
+          <p style="font-size:0.78rem;color:var(--gray);margin-bottom:1.25rem;line-height:1.6;"><i class="fa-solid fa-circle-info" style="color:var(--blue)"></i> This is an indicative estimate. Final pricing subject to site assessment and confirmation. All prices in USD.</p>
+
+          <a id="wa-bh-btn" href="#" class="btn-wa-bh" target="_blank" rel="noopener" aria-label="Send borehole quote via WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i> Send Quote via WhatsApp
+          </a>
+          <button class="btn-pdf" id="export-pdf-btn" aria-label="Export borehole quote as PDF">
+            <i class="fa-solid fa-file-pdf" style="color:#e53935"></i> Export as PDF
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="assets/img/logo/official-logo2.png" alt="Bluedrop" class="footer-logo" width="180" height="36" loading="lazy"></a>
+        <p>Reliable solar and water infrastructure solutions for Zimbabwe.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/1AxCgVs722/" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/bluedropsolar_irrigation" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://linkedin.com/company/bluedropsolutions" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/263779695961" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div><h3 class="footer-heading">Company</h3><ul class="footer-links"><li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li><li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About</a></li><li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li><li><a href="assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download><i class="fa-solid fa-chevron-right"></i> Download Profile</a></li></ul></div>
+      <div><h3 class="footer-heading">Services</h3><ul class="footer-links"><li><a href="services/solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Systems</a></li><li><a href="services/borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole</a></li><li><a href="services/irrigation.html"><i class="fa-solid fa-chevron-right"></i> Irrigation</a></li></ul></div>
+      <div><h3 class="footer-heading">Contact</h3><div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+263779695961">+263 77 969 5961</a></span></div><div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:sales@bluedropsolar.com">sales@bluedropsolar.com</a></span></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="year"></span> Bluedrop Solar &amp; Irrigation.</p>
+      <div class="motion-toggle-wrap"><span>Reduce Motion</span><div class="motion-toggle" role="switch" aria-checked="false" aria-label="Toggle reduced motion" tabindex="0"></div></div>
+      <p class="footer-dev">Powered with <span class="heart">&#9829;</span> by <a href="https://blaxium.com" target="_blank" rel="noopener">Blaxium</a></p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/263779695961" id="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="scroll-top" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/borehole-calculator.js" defer></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- Primary Meta Tags -->
+  <title>Blog & Resources | Bluedrop Solar & Irrigation Zimbabwe</title>
+  <meta name="title" content="Blog & Resources | Bluedrop Solar & Irrigation Zimbabwe">
+  <meta name="description" content="Expert guides and insights on solar energy, borehole drilling, and irrigation systems in Zimbabwe. Learn from industry professionals about renewable energy solutions, water management, and agricultural best practices.">
+  <meta name="keywords" content="solar blog Zimbabwe, borehole drilling guide, irrigation resources, renewable energy tips, load shedding solutions, solar installation guide, farm irrigation, water solutions Zimbabwe, agricultural technology">
+  <meta name="author" content="Bluedrop Solar & Irrigation">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bluedropsolar.com/news/">
+  <meta property="og:title" content="Blog & Resources | Bluedrop Solar & Irrigation Zimbabwe">
+  <meta property="og:description" content="Expert guides and insights on solar energy, borehole drilling, and irrigation systems in Zimbabwe.">
+  <meta property="og:image" content="https://bluedropsolar.com/assets/official-logo.png">
+  <meta property="og:locale" content="en_ZW">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://bluedropsolar.com/news/">
+  <meta property="twitter:title" content="Blog & Resources | Bluedrop Solar & Irrigation">
+  <meta property="twitter:description" content="Expert guides and insights on solar energy, borehole drilling, and irrigation systems in Zimbabwe.">
+  <meta property="twitter:image" content="https://bluedropsolar.com/assets/official-logo.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../assets/img/droplet.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "url": "https://bluedropsolar.com/news/",
+    "name": "Bluedrop Solar & Irrigation Blog",
+    "description": "Expert guides and insights on solar energy, borehole drilling, and irrigation systems in Zimbabwe.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bluedrop Solar & Irrigation",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://bluedropsolar.com/assets/official-logo.png"
+      }
+    }
+  }
+  </script>
+  
+  <style>
+    .blog-hero {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      padding: 8rem 0 4rem;
+      text-align: center;
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .blog-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('../assets/img/gradient.png') center/cover;
+      opacity: 0.1;
+    }
+    
+    .blog-hero h1 {
+      font-size: var(--text-5xl);
+      font-family: var(--font-display);
+      margin-bottom: var(--space-md);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .blog-hero p {
+      font-size: var(--text-lg);
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-xl);
+      margin-top: var(--space-3xl);
+    }
+    
+    .blog-card {
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow-color);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .blog-card-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    
+    .blog-card-content {
+      padding: var(--space-xl);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .blog-card-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+    }
+    
+    .blog-card-meta span {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    
+    .blog-card h3 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-bold);
+      margin-bottom: var(--space-md);
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    
+    .blog-card-excerpt {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-lg);
+      flex: 1;
+    }
+    
+    .blog-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .blog-author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    
+    @media (max-width: 768px) {
+      .blog-hero {
+        padding: 6rem 0 3rem;
+      }
+      
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Spinner -->
+  <div id="loading-screen" class="loading-screen">
+    <img src="../assets/water-drop.gif" alt="Loading..." class="loading-gif">
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand">
+        <img src="../assets/official-logo2.png" alt="Bluedrop Solar & Irrigation Logo">
+      </a>
+      
+      <div class="navbar-menu" id="navbar-menu">
+        <ul class="navbar-nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">
+              Services <i class="ph ph-caret-down"></i>
+            </a>
+            <div class="dropdown-menu">
+              <a href="../services.html">All Services</a>
+              <a href="../solar.html">Solar Energy</a>
+              <a href="../borehole.html">Borehole & Water</a>
+              <a href="../irrigation.html">Irrigation Systems</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">
+              Resources <i class="ph ph-caret-down"></i>
+            </a>
+            <div class="dropdown-menu">
+              <a href="../solar.html#calculator">Solar Calculator</a>
+              <a href="../borehole.html#calculator">Borehole Calculator</a>
+              <a href="index.html">Blog/News</a>
+            </div>
+          </li>
+          <li><a href="../portfolio.html">Portfolio</a></li>
+          <li><a href="index.html" class="active">Blog</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+        
+        <div class="navbar-actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <i class="ph ph-moon"></i>
+          </button>
+          <a href="../contact.html" class="btn btn-primary">Get a Quote</a>
+        </div>
+      </div>
+      
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Blog Hero -->
+  <section class="blog-hero">
+    <div class="container">
+      <h1>Blog & Resources</h1>
+      <p>Expert insights and comprehensive guides on solar energy, borehole drilling, and irrigation systems in Zimbabwe</p>
+    </div>
+  </section>
+
+  <!-- Blog Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="blog-grid">
+        <!-- Article 1 -->
+        <article class="blog-card">
+          <img src="../assets/img/solar-panels.png" alt="Solar Panel Installation" class="blog-card-image" loading="lazy">
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span><i class="ph ph-user"></i> Bluedrop Admin</span>
+              <span><i class="ph ph-clock"></i> 8 min read</span>
+            </div>
+            <h3>The Ultimate Guide to Solar Panel Installation in Zimbabwe</h3>
+            <p class="blog-card-excerpt">
+              Everything you need to know about solar panel types, system sizing, installation process, and maintenance for homes and businesses in Zimbabwe.
+            </p>
+            <div class="blog-card-footer">
+              <span class="blog-author">
+                <i class="ph-fill ph-article"></i> Solar Energy
+              </span>
+              <a href="solar-panel-installation-guide.html" class="btn btn-sm btn-primary">Read More</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="blog-card">
+          <img src="../assets/img/borehole-drilling.png" alt="Borehole Drilling" class="blog-card-image" loading="lazy">
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span><i class="ph ph-user"></i> Bluedrop Admin</span>
+              <span><i class="ph ph-clock"></i> 7 min read</span>
+            </div>
+            <h3>Borehole Drilling 101: Everything Zimbabweans Need to Know</h3>
+            <p class="blog-card-excerpt">
+              A comprehensive guide to borehole drilling in Zimbabwe, covering the process, costs, regulations, and essential maintenance tips.
+            </p>
+            <div class="blog-card-footer">
+              <span class="blog-author">
+                <i class="ph-fill ph-article"></i> Water Solutions
+              </span>
+              <a href="borehole-drilling-101.html" class="btn btn-sm btn-primary">Read More</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="blog-card">
+          <img src="../assets/img/irrigation.png" alt="Irrigation Systems" class="blog-card-image" loading="lazy">
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span><i class="ph ph-user"></i> Bluedrop Admin</span>
+              <span><i class="ph ph-clock"></i> 8 min read</span>
+            </div>
+            <h3>Irrigation Systems for Zimbabwean Farms: A Comprehensive Guide</h3>
+            <p class="blog-card-excerpt">
+              Master farm irrigation planning with expert insights on drip vs sprinkler systems, water efficiency strategies, and solar-powered solutions.
+            </p>
+            <div class="blog-card-footer">
+              <span class="blog-author">
+                <i class="ph-fill ph-article"></i> Irrigation
+              </span>
+              <a href="irrigation-systems-guide.html" class="btn btn-sm btn-primary">Read More</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="blog-card">
+          <img src="../assets/img/solar-setup.png" alt="Off-Grid Solar System" class="blog-card-image" loading="lazy">
+          <div class="blog-card-content">
+            <div class="blog-card-meta">
+              <span><i class="ph ph-user"></i> Bluedrop Admin</span>
+              <span><i class="ph ph-clock"></i> 7 min read</span>
+            </div>
+            <h3>Load Shedding Solutions: Going Off-Grid with Solar Power</h3>
+            <p class="blog-card-excerpt">
+              Discover how to eliminate load shedding permanently with comprehensive solar solutions, battery backup systems, and cost-effective strategies.
+            </p>
+            <div class="blog-card-footer">
+              <span class="blog-author">
+                <i class="ph-fill ph-article"></i> Solar Energy
+              </span>
+              <a href="load-shedding-solutions.html" class="btn btn-sm btn-primary">Read More</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section bg-gradient">
+    <div class="container text-center">
+      <h2 class="section-title">Ready to Get Started?</h2>
+      <p class="section-subtitle" style="color: var(--color-white); opacity: 0.95;">
+        Let our experts help you choose the perfect solution for your needs
+      </p>
+      <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; margin-top: var(--space-xl);">
+        <a href="../contact.html" class="btn btn-primary btn-lg">Get a Free Quote</a>
+        <a href="../services.html" class="btn btn-outline btn-lg" style="background: rgba(255,255,255,0.1); color: white; border-color: white;">View Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="../assets/official-logo2.png" alt="Bluedrop Solar & Irrigation" loading="lazy">
+          </div>
+          <p>Professional solar energy, borehole drilling, and irrigation solutions across Zimbabwe.</p>
+          <a href="../assets/documents/Bluedrop - Solar & Irrigation Company Profile.pdf" class="btn btn-sm btn-outline" download target="_blank" style="margin-top: var(--space-md); display: inline-flex; align-items: center; gap: var(--space-xs);">
+            <i class="ph ph-file-pdf"></i> Download Company Profile
+          </a>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/share/1AxCgVs722/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+            <a href="https://x.com/bluedropsolutions" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="ph-fill ph-twitter-logo"></i></a>
+            <a href="https://www.instagram.com/bluedropsolar_irrigation?igsh=MXhuOXczbjM1bXltYg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
+            <a href="https://linkedin.com/company/bluedropsolutions" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo"></i></a>
+            <a href="https://wa.me/263779695961" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="ph-fill ph-whatsapp-logo"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../services.html">Services</a></li>
+            <li><a href="../portfolio.html">Portfolio</a></li>
+            <li><a href="index.html">Blog</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Our Services</h3>
+          <ul>
+            <li><a href="../solar.html">Solar Energy Solutions</a></li>
+            <li><a href="../borehole.html">Borehole & Water Solutions</a></li>
+            <li><a href="../irrigation.html">Irrigation Support Systems</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><a href="tel:+263779695961"><i class="ph ph-phone"></i> +263 77 969 5961</a></li>
+            <li><a href="tel:+263715204072"><i class="ph ph-phone"></i> +263 715 204 072</a></li>
+            <li><a href="mailto:sales@bluedropsolar.com"><i class="ph ph-envelope"></i> sales@bluedropsolar.com</a></li>
+            <li><i class="ph ph-map-pin"></i> 56 R. G. Mugabe Way, Zvishavane, Midlands Province, Zimbabwe</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Bluedrop Solar & Irrigation. All rights reserved.</p>
+        <p>Powered with ❤ by <a href="https://blaxium.com" target="_blank" rel="noopener noreferrer">Blaxium</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+vendor/
+composer.lock
+
+# Environment & Config
+.env
+.env.local
+.env.production
+.htaccess
+
+# Logs
+*.log
+error_log
+debug.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary Files
+*.tmp
+*.temp
+*.cache
+/tmp/
+
+# Backups
+*.bak
+*.backup
+*-old.*
+*-backup.*
+
+# Contact Form Rate Limit Cache (temporary files)
+/php/contact_*.tmp
+
+# Large Media (if not needed in repo)
+# Uncomment if you want to exclude large videos or PDFs
+# *.mp4
+# *.mov
+# *.pdf

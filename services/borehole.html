@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borehole & Water Solutions | Bluedrop Solar & Irrigation Zimbabwe</title>
+  <meta name="description" content="Professional borehole drilling, hydrogeological surveys, pump installation, water tanks, and borehole rehabilitation across Zimbabwe.">
+  <link rel="icon" type="image/png" href="../assets/img/logo/official-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    .page-hero{background:linear-gradient(135deg,#0A1A0A 0%,#0D2010 100%);padding:10rem 0 5rem;position:relative;overflow:hidden;}
+    .page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:var(--white);clip-path:ellipse(60% 100% at 50% 100%);}
+    .page-hero-inner{text-align:center;position:relative;z-index:1;}
+    .breadcrumb{display:flex;align-items:center;gap:0.5rem;justify-content:center;color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:1rem;}
+    .breadcrumb a{color:rgba(255,255,255,0.5);}.breadcrumb a:hover{color:var(--green-light);}.breadcrumb i{font-size:0.65rem;}
+    .page-hero-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:var(--white);margin-bottom:1rem;}
+    .page-hero-desc{color:rgba(255,255,255,0.7);font-size:1.05rem;max-width:580px;margin:0 auto;}
+    .detail-grid{display:grid;grid-template-columns:2fr 1fr;gap:3rem;align-items:start;}
+    .service-main h2{font-size:1.6rem;font-weight:800;margin-bottom:1rem;line-height:1.3;}
+    .service-main p{color:#555;line-height:1.8;margin-bottom:1rem;font-size:0.95rem;}
+    .benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:2rem 0;}
+    .benefit-card{background:var(--off-white);border-radius:var(--radius);padding:1.25rem;border:1px solid var(--card-border);display:flex;gap:0.75rem;align-items:flex-start;}
+    .benefit-card i{color:var(--green-dark);font-size:1.2rem;margin-top:0.15rem;flex-shrink:0;}
+    .benefit-title{font-size:0.9rem;font-weight:700;margin-bottom:0.2rem;}
+    .benefit-desc{font-size:0.82rem;color:var(--gray);line-height:1.55;}
+    .steps-list{display:flex;flex-direction:column;gap:1rem;margin:2rem 0;}
+    .step-row{display:flex;gap:1rem;align-items:flex-start;}
+    .step-num{width:32px;height:32px;background:linear-gradient(90deg,var(--green-dark),var(--green));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:0.85rem;flex-shrink:0;}
+    .step-body h4{font-size:0.92rem;font-weight:700;margin-bottom:0.2rem;}
+    .step-body p{font-size:0.85rem;color:var(--gray);}
+    .sidebar{display:flex;flex-direction:column;gap:1.25rem;}
+    .sidebar-card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--card-border);box-shadow:var(--shadow-sm);padding:1.75rem;}
+    .sidebar-card h3{font-size:1rem;font-weight:700;margin-bottom:1rem;}
+    .target-item{display:flex;gap:0.75rem;margin-bottom:0.75rem;align-items:center;font-size:0.88rem;}
+    .target-item i{color:var(--green-dark);font-size:0.85rem;flex-shrink:0;}
+    .faq-list{display:flex;flex-direction:column;gap:0.75rem;}
+    .faq-item{border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;}
+    .faq-question{width:100%;background:var(--white);padding:1rem 1.25rem;text-align:left;font-size:0.9rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:var(--transition);border:none;}
+    .faq-question:hover{background:var(--off-white);}
+    .faq-icon{transition:transform var(--transition);color:var(--green-dark);}
+    .faq-item.open .faq-icon{transform:rotate(45deg);}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+    .faq-answer-inner{padding:0 1.25rem 1.25rem;color:var(--gray);font-size:0.88rem;line-height:1.7;}
+    .faq-item.open .faq-answer{max-height:200px;}
+    .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+    .related-card{background:var(--off-white);border-radius:var(--radius);padding:1.25rem;border:1px solid var(--card-border);transition:var(--transition);}
+    .related-card:hover{box-shadow:var(--shadow-sm);border-color:var(--green-dark);transform:translateY(-3px);}
+    .related-card i{font-size:1.5rem;margin-bottom:0.6rem;display:block;}
+    .related-card h4{font-size:0.9rem;font-weight:700;margin-bottom:0.3rem;}
+    .related-card p{font-size:0.8rem;color:var(--gray);margin-bottom:0.75rem;}
+    .related-card a{font-size:0.82rem;font-weight:600;color:var(--green-dark);}
+    @media(max-width:768px){.detail-grid{grid-template-columns:1fr;}.benefits-grid{grid-template-columns:1fr;}.related-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="page-loader" role="status"><img src="../assets/img/water-drop.gif" alt="Loading..." width="80" height="80"><p>Bluedrop — Loading…</p></div>
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo"><img src="../assets/img/logo/official-logo2.png" alt="Bluedrop Solar & Irrigation" width="200" height="40"></a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="../index.html" class="nav-link">Home</a></li><li><a href="../about.html" class="nav-link">About</a></li>
+      <li class="nav-dropdown"><button class="nav-link dropdown-toggle">Services <i class="fa-solid fa-chevron-down chevron"></i></button><ul class="dropdown-menu"><li><a href="solar.html" class="dropdown-item"><i class="fa-solid fa-sun"></i> Solar Systems</a></li><li><a href="borehole.html" class="dropdown-item"><i class="fa-solid fa-droplet"></i> Borehole &amp; Water</a></li><li><a href="irrigation.html" class="dropdown-item"><i class="fa-solid fa-seedling"></i> Irrigation Systems</a></li><li class="dropdown-divider"></li><li><a href="../services.html" class="dropdown-item"><i class="fa-solid fa-grid-2"></i> All Services</a></li></ul></li>
+      <li><a href="../portfolio.html" class="nav-link">Portfolio</a></li>
+      <li class="nav-dropdown"><button class="nav-link dropdown-toggle">Resources <i class="fa-solid fa-chevron-down chevron"></i></button><ul class="dropdown-menu"><li><a href="../solar.html" class="dropdown-item"><i class="fa-solid fa-calculator"></i> Solar Calculator</a></li><li><a href="../borehole.html" class="dropdown-item"><i class="fa-solid fa-file-invoice-dollar"></i> Borehole Estimator</a></li><li class="dropdown-divider"></li><li><a href="../news/index.html" class="dropdown-item"><i class="fa-solid fa-newspaper"></i> Blog &amp; News</a></li></ul></li>
+      <li><a href="../news/index.html" class="nav-link">Blog</a></li><li><a href="../contact.html" class="nav-link">Contact</a></li><li><a href="../assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download class="nav-link nav-cta">Download Profile</a></li>
+    </ul>
+    <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<main id="main">
+  <section class="page-hero"><div class="container"><div class="page-hero-inner" data-aos="fade-up">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="../services.html">Services</a><i class="fa-solid fa-chevron-right"></i><span>Borehole &amp; Water</span></nav>
+    <h1 class="page-hero-title"><i class="fa-solid fa-droplet" style="color:var(--green-light)"></i> Borehole &amp; Water Solutions</h1>
+    <p class="page-hero-desc">Professional hydrogeological surveys, precision drilling, pump installation, and full borehole rehabilitation across Zimbabwe.</p>
+  </div></div></section>
+  <section style="padding:5rem 0;background:var(--white);"><div class="container">
+    <div class="detail-grid">
+      <div class="service-main" data-aos="fade-right">
+        <h2>Reliable Water Access — From Survey to First Flow</h2>
+        <p>Water scarcity and inconsistent municipal supply are daily realities for many Zimbabwean households, farms, and businesses. Bluedrop delivers complete borehole and water infrastructure solutions — from initial hydrogeological survey through to pump installation, water storage, and long-term maintenance.</p>
+        <p>Our team uses modern resistivity survey equipment to identify the most productive drilling sites before a single metre is drilled, minimising risk and maximising yield. Every borehole is drilled, cased, and commissioned to industry standards.</p>
+        <div class="benefits-grid">
+          <div class="benefit-card"><i class="fa-solid fa-water"></i><div><div class="benefit-title">Water Security</div><div class="benefit-desc">Guaranteed water supply independent of municipal infrastructure.</div></div></div>
+          <div class="benefit-card"><i class="fa-solid fa-magnifying-glass"></i><div><div class="benefit-title">Survey-First Approach</div><div class="benefit-desc">We locate the best site before drilling — fewer dry holes.</div></div></div>
+          <div class="benefit-card"><i class="fa-solid fa-gears"></i><div><div class="benefit-title">Modern Equipment</div><div class="benefit-desc">Precision rigs and quality casing for long-lasting boreholes.</div></div></div>
+          <div class="benefit-card"><i class="fa-solid fa-rotate"></i><div><div class="benefit-title">Rehabilitation Available</div><div class="benefit-desc">We restore underperforming or failed boreholes cost-effectively.</div></div></div>
+        </div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin:1.5rem 0 0.75rem;">Our Four Borehole Services</h3>
+        <div class="steps-list">
+          <div class="step-row"><div class="step-num">1</div><div class="step-body"><h4>Borehole Survey &amp; Site Assessment</h4><p>Professional hydrogeological surveys using resistivity and remote sensing to identify optimal drilling locations with high water yield.</p></div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-body"><h4>Borehole Drilling &amp; Casing</h4><p>Efficient and precise drilling using modern rotary rigs, with uPVC Class 6/9/10 casing suited to depth and application.</p></div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-body"><h4>Water Tank &amp; Pump Installation</h4><p>Supply and professional installation of submersible pumps, elevated tanks, and distribution pipework for homes, farms, and institutions.</p></div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-body"><h4>Borehole Rehabilitation &amp; Maintenance</h4><p>Restore low-yield or non-functional boreholes through flushing, cleaning, screen replacement, and pump reconditioning.</p></div></div>
+        </div>
+        <h3 style="font-size:1.1rem;font-weight:700;margin:2rem 0 1rem;">Frequently Asked Questions</h3>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">How deep will my borehole need to be?<i class="fa-solid fa-plus faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner">Depth depends on local geology and water table depth, typically ranging from 40m to 150m+ in Zimbabwe. Our hydrogeological survey will give you a reliable depth estimate for your specific site before drilling begins.</div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Do I need a permit to drill a borehole?<i class="fa-solid fa-plus faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner">Yes. Zimbabwe requires a drilling permit from ZINWA. Bluedrop can assist with the permit application process as an optional add-on service.</div></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Is borehole water safe to drink?<i class="fa-solid fa-plus faq-icon"></i></button><div class="faq-answer"><div class="faq-answer-inner">Borehole water quality varies by location. We recommend a water quality test, which Bluedrop can arrange, to confirm suitability for drinking and irrigation use before consumption.</div></div></div>
+        </div>
+      </div>
+      <div class="sidebar" data-aos="fade-left">
+        <div class="sidebar-card"><h3><i class="fa-solid fa-users" style="color:var(--green-dark);margin-right:0.5rem"></i>Who Is This For?</h3>
+          <div class="target-item"><i class="fa-solid fa-house"></i> Homeowners needing water independence</div>
+          <div class="target-item"><i class="fa-solid fa-wheat-awn"></i> Farmers for irrigation and livestock</div>
+          <div class="target-item"><i class="fa-solid fa-building"></i> Commercial and industrial premises</div>
+          <div class="target-item"><i class="fa-solid fa-school"></i> Schools and institutions</div>
+          <div class="target-item"><i class="fa-solid fa-church"></i> Communities and churches</div>
+        </div>
+        <div class="sidebar-card" style="background:linear-gradient(135deg,#0A1A0A,#1A2A1A);">
+          <h3 style="color:var(--white);"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-light);margin-right:0.5rem"></i>Estimate Your Cost</h3>
+          <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;margin-bottom:1.25rem;line-height:1.65;">Use our Borehole Cost Estimator to get a live itemised quote and export a PDF.</p>
+          <a href="../borehole.html" style="display:flex;justify-content:center;gap:0.5rem;background:linear-gradient(90deg,var(--green-dark),var(--green));color:#fff;padding:0.75rem 1.25rem;border-radius:50px;font-weight:600;font-size:0.9rem;text-decoration:none;"><i class="fa-solid fa-calculator"></i> Launch Estimator</a>
+        </div>
+        <div class="sidebar-card">
+          <h3><i class="fa-solid fa-phone" style="color:var(--green);margin-right:0.5rem"></i>Get a Quote</h3>
+          <p style="color:var(--gray);font-size:0.88rem;margin-bottom:1rem;">Free site consultation and borehole assessment. No obligation.</p>
+          <a href="https://wa.me/263779695961?text=Hello%20Bluedrop%2C%20I%20need%20a%20borehole%20drilling%20quote." target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.75rem 1.25rem;border-radius:50px;font-weight:600;font-size:0.9rem;text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <section style="padding:4rem 0;background:var(--off-white);"><div class="container">
+    <h2 class="section-title" style="margin-bottom:1.5rem;">Related <span>Services</span></h2>
+    <div class="related-grid">
+      <div class="related-card"><i class="fa-solid fa-sun" style="color:var(--blue)"></i><h4>Solar Energy</h4><p>Power your pump with solar — zero running costs</p><a href="solar.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="related-card"><i class="fa-solid fa-seedling" style="color:var(--green)"></i><h4>Irrigation Systems</h4><p>Connect your borehole to drip irrigation</p><a href="irrigation.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="related-card"><i class="fa-solid fa-file-invoice-dollar" style="color:var(--green-dark)"></i><h4>Borehole Estimator</h4><p>Get a live itemised cost estimate</p><a href="../borehole.html">Use Tool <i class="fa-solid fa-arrow-right"></i></a></div>
+    </div>
+  </div></section>
+  <section id="cta-banner"><div class="container"><div class="cta-inner" data-aos="fade-up">
+    <h2 class="cta-title">Ready to Secure Your Water Supply?</h2>
+    <p class="cta-sub">Contact Bluedrop for a free site consultation and borehole quote.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/263779695961" class="btn-whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+      <a href="../contact.html" class="btn-outline"><i class="fa-solid fa-envelope"></i> Send Enquiry</a>
+    </div>
+  </div></div></section>
+</main>
+<footer><div class="container"><div class="footer-grid">
+  <div class="footer-brand"><a href="../index.html"><img src="../assets/img/logo/official-logo2.png" alt="Bluedrop" class="footer-logo" width="180" height="36" loading="lazy"></a><p>Solar and water infrastructure for Zimbabwe.</p><div class="footer-social"><a href="https://www.facebook.com/share/1AxCgVs722/" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/bluedropsolar_irrigation" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-instagram"></i></a><a href="https://wa.me/263779695961" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+  <div><h3 class="footer-heading">Services</h3><ul class="footer-links"><li><a href="solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Systems</a></li><li><a href="borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole</a></li><li><a href="irrigation.html"><i class="fa-solid fa-chevron-right"></i> Irrigation</a></li></ul></div>
+  <div><h3 class="footer-heading">Resources</h3><ul class="footer-links"><li><a href="../solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Calculator</a></li><li><a href="../borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole Estimator</a></li><li><a href="../news/index.html"><i class="fa-solid fa-chevron-right"></i> Blog</a></li></ul></div>
+  <div><h3 class="footer-heading">Contact</h3><div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+263779695961">+263 77 969 5961</a></span></div><div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:sales@bluedropsolar.com">sales@bluedropsolar.com</a></span></div></div>
+</div><div class="footer-bottom"><p class="footer-copy">&copy; <span id="year"></span> Bluedrop Solar &amp; Irrigation.</p><p class="footer-dev">Powered with <span class="heart">&#9829;</span> by <a href="https://blaxium.com" target="_blank" rel="noopener">Blaxium</a></p></div></div></footer>
+<a href="https://wa.me/263779695961" id="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="scroll-top" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.faq-question').forEach(b=>{b.addEventListener('click',()=>{const i=b.closest('.faq-item');const o=i.classList.contains('open');document.querySelectorAll('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-question').setAttribute('aria-expanded','false');});if(!o){i.classList.add('open');b.setAttribute('aria-expanded','true');}});});</script>
+</body></html>

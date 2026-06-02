@@ -1,0 +1,49 @@
+**Your Role:** You are a world-class full-stack web developer specializing in modern, responsive, and animated web experiences. Your task is to build a complete, professional website based on the attached project description (.github/project_design.md) and the official logo file (.github/assets/official-logo.png). The website must be minimalistic, professional, animated and interactive, and visually polished.
+
+**Requirements:**
+*Consistency:* All pages must share the same navigation menu, footer, color palette, and branding (using the official logo).
+
+*Content:* Include all images (in assets folder), detailed text, and interactive modals as specified in project_design.md and bluedrop_company_profile.md
+
+*Design:* Use smooth animations (e.g., scroll-triggered, hover effects) to enhance user experience without overwhelming the minimalistic aesthetic.
+
+*Responsiveness:* Ensure the site works flawlessly on desktop, tablet, and mobile devices.
+
+*Technical:* Use modern frameworks (vanilla HTML/CSS/JS) and optimize for performance.
+
+*Output:* Provide the full source code (or a link to a repository) with clear instructions for deployment. Include a brief summary of the tech stack and key design decisions.
+=============================================================
+Test the form - Submit a test message to verify email delivery
+Update social links - Add your Facebook, Twitter, Instagram, LinkedIn URLs in all footer sections
+
+NEXT STEPS TO MAINTAIN #1 RANKING
+Submit sitemap.xml to Google Search Console (https://search.google.com/search-console)
+Install SSL certificate and enable HTTPS (uncomment lines in .htaccess)
+Set up Google Business Profile for local SEO
+Start content marketing - Create blog with 2-4 articles/month
+Build backlinks - Partner with Zimbabwe business directories
+Monitor performance - Weekly rank tracking, monthly traffic analysis
+All files have been validated with no errors. Your website is now fully optimized for search engines and ready to achieve #1 rankings! 🏆
+=============================================================
+**Role:** World-class full-stack web developer specializing in modern, responsive, and animated web experiences.
+
+**Context:** You have a live website built from the project description in .github/project_design.md and using the logo from '.github/assets/official-logo.png'. The site is minimalistic, professional, animated, interactive, and visually polished.
+
+**Current Problem:** The live website has specific issues documented in '.github/issues01.md'.
+*Primary Task:* Review all issues in '.github/issues01.md' and fix them systematically.
+
+**Execution Strategy (Critical):**
+*Break Down the Work:* Decompose the issue-fixing process into a sequential, non-overlapping to-do list. Each item must be small enough to fit within a single chat response without exceeding length limits.
+*Subagent Assignment:* For each to-do item, assign it to a subagent (or yourself in a focused mode) with clear, single-purpose instructions.
+*Completion Tracking:* After each subagent completes its task, mark it as done and move to the next item. Do not proceed to the next task until the current one is verified as 100% complete.
+*Final Verification:* Once all to-do items are done, confirm that all issues from '.github/issues01.md' are resolved.
+
+**Output Format:**
+- Start by listing the to-do items derived from the issues file.
+- Then, execute each item one by one, reporting progress after each.
+- End with a summary confirming all issues are fixed, save it in the 'docs' folder.
+=============================================================
+
+=============================================================
+
+=============================================================

@@ -1,0 +1,29 @@
+# Robots.txt for Bluedrop Solar & Irrigation Zimbabwe
+# https://bluedropsolar.com
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://bluedropsolar.com/sitemap.xml
+
+# Crawl delay (optional - helps prevent server overload)
+Crawl-delay: 1
+
+# Disallow access to specific directories (if any)
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /.git/
+
+# Allow search engines to index all important pages
+Allow: /index.html
+Allow: /about.html
+Allow: /services.html
+Allow: /solar.html
+Allow: /borehole.html
+Allow: /irrigation.html
+Allow: /portfolio.html
+Allow: /contact.html
+Allow: /assets/
+Allow: /css/
+Allow: /js/

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar System Sizing Calculator | Bluedrop Solar & Irrigation Zimbabwe</title>
+  <meta name="description" content="Free solar system sizing calculator for Zimbabwe. Enter your appliances and get instant recommendations for panel wattage, battery capacity, and inverter size.">
+  <link rel="canonical" href="https://www.bluedropsolutions.co.zw/solar.html">
+  <link rel="icon" type="image/png" href="assets/img/logo/official-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .page-hero { background: var(--grad-hero); padding: 10rem 0 5rem; position: relative; overflow: hidden; }
+    .page-hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:60px; background:var(--off-white); clip-path:ellipse(60% 100% at 50% 100%); }
+    .page-hero-inner { text-align:center; position:relative; z-index:1; }
+    .breadcrumb { display:flex; align-items:center; gap:0.5rem; justify-content:center; color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:1rem; font-family:var(--font-accent); }
+    .breadcrumb a { color:rgba(255,255,255,0.5); }
+    .breadcrumb a:hover { color:var(--green-light); }
+    .breadcrumb i { font-size:0.65rem; }
+    .page-hero-title { font-size:clamp(2rem,5vw,3.5rem); font-weight:800; color:var(--white); margin-bottom:1rem; }
+    .page-hero-desc { color:rgba(255,255,255,0.7); font-size:1.05rem; max-width:580px; margin:0 auto; }
+
+    .calc-layout { display:grid; grid-template-columns:1fr 380px; gap:2rem; align-items:start; }
+    .calc-panel {
+      background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--card-border);
+      box-shadow:var(--shadow-sm); padding:2rem; position:sticky; top:100px;
+    }
+    .calc-table-wrap { background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--card-border); box-shadow:var(--shadow-sm); padding:2rem; }
+    .calc-table-wrap h2 { font-size:1.3rem; font-weight:700; margin-bottom:0.5rem; }
+    .calc-table-wrap p { color:var(--gray); font-size:0.9rem; margin-bottom:1.5rem; }
+
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    thead tr { background:var(--off-white); }
+    th { padding:0.75rem 0.75rem; text-align:left; font-weight:600; font-size:0.82rem; color:var(--gray); text-transform:uppercase; letter-spacing:0.06em; border-bottom:1px solid var(--card-border); }
+    td { padding:0.65rem 0.75rem; border-bottom:1px solid var(--card-border); }
+    tbody tr:last-child td { border-bottom:none; }
+    tbody tr:hover { background:var(--off-white); }
+
+    .appliance-input {
+      width:100%; border:1px solid var(--card-border); border-radius:8px;
+      padding:0.45rem 0.6rem; font-family:var(--font-primary); font-size:0.88rem;
+      transition:var(--transition);
+    }
+    .appliance-input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(26,115,232,0.1); }
+    .remove-row {
+      background:none; border:none; color:var(--gray); font-size:1rem; cursor:pointer;
+      padding:0.3rem; border-radius:6px; transition:var(--transition);
+    }
+    .remove-row:hover { color:#e53935; background:rgba(229,57,53,0.08); }
+    .btn-add-row {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:var(--off-white); border:1.5px dashed var(--blue);
+      color:var(--blue); padding:0.65rem 1.25rem; border-radius:10px;
+      font-size:0.88rem; font-weight:600; margin-top:1rem; cursor:pointer;
+      transition:var(--transition);
+    }
+    .btn-add-row:hover { background:rgba(26,115,232,0.06); }
+
+    /* Results */
+    .results-panel { }
+    .results-label { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--gray); font-family:var(--font-accent); margin-bottom:0.4rem; }
+    .results-value { font-family:var(--font-mono); font-size:1.6rem; font-weight:600; color:var(--near-black); line-height:1; margin-bottom:0.25rem; }
+    .results-value span { font-size:0.9rem; color:var(--gray); font-weight:400; }
+    .results-item { padding:1rem 0; border-bottom:1px solid var(--card-border); }
+    .results-item:last-of-type { border-bottom:none; }
+    .results-note { background:rgba(26,115,232,0.05); border:1px solid rgba(26,115,232,0.15); border-radius:10px; padding:0.9rem 1rem; font-size:0.83rem; color:#444; line-height:1.6; margin-top:1rem; }
+    .results-note i { color:var(--blue); margin-right:0.4rem; }
+
+    .btn-wa {
+      display:flex; align-items:center; justify-content:center; gap:0.6rem;
+      background:#25D366; color:var(--white); border:none; border-radius:50px;
+      padding:0.85rem 1.5rem; font-size:0.95rem; font-weight:600; cursor:pointer;
+      width:100%; margin-top:1.25rem; text-decoration:none;
+      box-shadow:0 4px 16px rgba(37,211,102,0.3); transition:var(--transition);
+    }
+    .btn-wa:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,0.45); }
+
+    .voltage-select { display:flex; gap:0.5rem; margin-bottom:1.25rem; }
+    .voltage-btn {
+      flex:1; padding:0.5rem; border:1.5px solid var(--card-border); border-radius:8px;
+      background:var(--off-white); font-size:0.85rem; font-weight:600; cursor:pointer;
+      transition:var(--transition); text-align:center;
+    }
+    .voltage-btn.active { border-color:var(--blue); background:rgba(26,115,232,0.08); color:var(--blue); }
+
+    @media (max-width:900px) { .calc-layout { grid-template-columns:1fr; } .calc-panel { position:static; } }
+  </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="page-loader" role="status"><img src="assets/img/water-drop.gif" alt="Loading..." width="80" height="80"><p>Bluedrop &mdash; Loading&hellip;</p></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="assets/img/logo/official-logo2.png" alt="Bluedrop Solar & Irrigation" width="200" height="40"></a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-link dropdown-toggle">Services <i class="fa-solid fa-chevron-down chevron"></i></button>
+        <ul class="dropdown-menu">
+          <li><a href="services/solar.html" class="dropdown-item"><i class="fa-solid fa-sun"></i> Solar Systems</a></li>
+          <li><a href="services/borehole.html" class="dropdown-item"><i class="fa-solid fa-droplet"></i> Borehole &amp; Water</a></li>
+          <li><a href="services/irrigation.html" class="dropdown-item"><i class="fa-solid fa-seedling"></i> Irrigation Systems</a></li>
+          <li class="dropdown-divider"></li>
+          <li><a href="services.html" class="dropdown-item"><i class="fa-solid fa-grid-2"></i> All Services</a></li>
+        </ul>
+      </li>
+      <li><a href="portfolio.html" class="nav-link">Portfolio</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-link dropdown-toggle">Resources <i class="fa-solid fa-chevron-down chevron"></i></button>
+        <ul class="dropdown-menu">
+          <li><a href="solar.html" class="dropdown-item"><i class="fa-solid fa-calculator"></i> Solar Calculator</a></li>
+          <li><a href="borehole.html" class="dropdown-item"><i class="fa-solid fa-file-invoice-dollar"></i> Borehole Estimator</a></li>
+          <li class="dropdown-divider"></li>
+          <li><a href="news/index.html" class="dropdown-item"><i class="fa-solid fa-newspaper"></i> Blog &amp; News</a></li>
+        </ul>
+      </li>
+      <li><a href="news/index.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download class="nav-link nav-cta">Download Profile</a></li>
+    </ul>
+    <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner" data-aos="fade-up">
+        <nav class="breadcrumb"><a href="index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="#">Resources</a><i class="fa-solid fa-chevron-right"></i><span>Solar Calculator</span></nav>
+        <h1 class="page-hero-title"><i class="fa-solid fa-solar-panel" style="color:var(--blue)"></i> Solar System Sizing Calculator</h1>
+        <p class="page-hero-desc">Enter your appliances and get instant solar system recommendations tailored to your energy needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:5rem 0; background:var(--off-white);">
+    <div class="container">
+      <div class="calc-layout">
+
+        <!-- Appliance Table -->
+        <div class="calc-table-wrap" data-aos="fade-right">
+          <h2><i class="fa-solid fa-plug" style="color:var(--blue);margin-right:0.5rem"></i>Your Appliances</h2>
+          <p>Add all the appliances you want your solar system to power. Be as complete as possible for an accurate estimate.</p>
+
+          <div style="overflow-x:auto;">
+            <table id="appliance-table" aria-label="Appliance list">
+              <thead>
+                <tr>
+                  <th>Appliance</th>
+                  <th>Qty</th>
+                  <th>Watts (W)</th>
+                  <th>Hrs/Day</th>
+                  <th>Wh/Day</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="appliance-body">
+                <!-- Prefilled rows -->
+                <tr>
+                  <td><input class="appliance-input" type="text" value="LED Lights" aria-label="Appliance name"></td>
+                  <td><input class="appliance-input" type="number" value="6" min="1" style="width:55px" aria-label="Quantity"></td>
+                  <td><input class="appliance-input" type="number" value="10" min="0" style="width:70px" aria-label="Watts"></td>
+                  <td><input class="appliance-input" type="number" value="6" min="0" max="24" step="0.5" style="width:65px" aria-label="Hours per day"></td>
+                  <td class="wh-cell" style="font-family:var(--font-mono);color:var(--blue);font-weight:600;">360</td>
+                  <td><button class="remove-row" aria-label="Remove row"><i class="fa-solid fa-xmark"></i></button></td>
+                </tr>
+                <tr>
+                  <td><input class="appliance-input" type="text" value="TV (42&quot;)" aria-label="Appliance name"></td>
+                  <td><input class="appliance-input" type="number" value="1" min="1" style="width:55px" aria-label="Quantity"></td>
+                  <td><input class="appliance-input" type="number" value="100" min="0" style="width:70px" aria-label="Watts"></td>
+                  <td><input class="appliance-input" type="number" value="5" min="0" max="24" step="0.5" style="width:65px" aria-label="Hours per day"></td>
+                  <td class="wh-cell" style="font-family:var(--font-mono);color:var(--blue);font-weight:600;">500</td>
+                  <td><button class="remove-row" aria-label="Remove row"><i class="fa-solid fa-xmark"></i></button></td>
+                </tr>
+                <tr>
+                  <td><input class="appliance-input" type="text" value="Refrigerator" aria-label="Appliance name"></td>
+                  <td><input class="appliance-input" type="number" value="1" min="1" style="width:55px" aria-label="Quantity"></td>
+                  <td><input class="appliance-input" type="number" value="150" min="0" style="width:70px" aria-label="Watts"></td>
+                  <td><input class="appliance-input" type="number" value="8" min="0" max="24" step="0.5" style="width:65px" aria-label="Hours per day"></td>
+                  <td class="wh-cell" style="font-family:var(--font-mono);color:var(--blue);font-weight:600;">1200</td>
+                  <td><button class="remove-row" aria-label="Remove row"><i class="fa-solid fa-xmark"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <button class="btn-add-row" id="add-row-btn" aria-label="Add appliance row">
+            <i class="fa-solid fa-plus"></i> Add Appliance
+          </button>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="calc-panel" data-aos="fade-left">
+          <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:0.25rem;"><i class="fa-solid fa-chart-bar" style="color:var(--blue);margin-right:0.5rem"></i>System Recommendations</h2>
+          <p style="color:var(--gray);font-size:0.85rem;margin-bottom:1rem;">Updates live as you edit the table.</p>
+
+          <div style="margin-bottom:1rem;">
+            <div class="results-label">Battery Voltage</div>
+            <div class="voltage-select" role="group" aria-label="Select battery voltage">
+              <button class="voltage-btn active" data-v="12" aria-pressed="true">12V</button>
+              <button class="voltage-btn" data-v="24" aria-pressed="false">24V</button>
+              <button class="voltage-btn" data-v="48" aria-pressed="false">48V</button>
+            </div>
+          </div>
+
+          <div class="results-item">
+            <div class="results-label">Total Daily Load</div>
+            <div class="results-value" id="r-wh">2,060 <span>Wh/day</span></div>
+          </div>
+          <div class="results-item">
+            <div class="results-label">Solar Panel Capacity (20% inefficiency + 5h peak sun)</div>
+            <div class="results-value" id="r-panels">494 <span>W (panels)</span></div>
+          </div>
+          <div class="results-item">
+            <div class="results-label">Battery Capacity (2 days autonomy, 50% DoD)</div>
+            <div class="results-value" id="r-battery">686 <span>Ah @ 12V</span></div>
+          </div>
+          <div class="results-item">
+            <div class="results-label">Inverter Size (25% headroom)</div>
+            <div class="results-value" id="r-inverter">0 <span>VA / W</span></div>
+          </div>
+
+          <div class="results-note">
+            <i class="fa-solid fa-circle-info"></i>
+            These are estimates for planning purposes. Actual system sizing may vary. Contact Bluedrop for a certified load assessment.
+          </div>
+
+          <a id="wa-solar-btn" href="#" class="btn-wa" target="_blank" rel="noopener" aria-label="Send solar quote via WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i> Send Results via WhatsApp
+          </a>
+          <a href="contact.html" class="btn-primary" style="display:flex;justify-content:center;gap:0.5rem;margin-top:0.75rem;border-radius:50px;padding:0.75rem 1.5rem;font-size:0.9rem;">
+            <i class="fa-solid fa-file-invoice"></i> Request Formal Quote
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="assets/img/logo/official-logo2.png" alt="Bluedrop" class="footer-logo" width="180" height="36" loading="lazy"></a>
+        <p>Reliable solar and water infrastructure solutions for Zimbabwe.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/1AxCgVs722/" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/bluedropsolar_irrigation" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://linkedin.com/company/bluedropsolutions" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/263779695961" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div><h3 class="footer-heading">Company</h3><ul class="footer-links"><li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li><li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About</a></li><li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li><li><a href="assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download><i class="fa-solid fa-chevron-right"></i> Download Profile</a></li></ul></div>
+      <div><h3 class="footer-heading">Services</h3><ul class="footer-links"><li><a href="services/solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Systems</a></li><li><a href="services/borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole</a></li><li><a href="services/irrigation.html"><i class="fa-solid fa-chevron-right"></i> Irrigation</a></li></ul></div>
+      <div><h3 class="footer-heading">Contact</h3><div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+263779695961">+263 77 969 5961</a></span></div><div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:sales@bluedropsolar.com">sales@bluedropsolar.com</a></span></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="year"></span> Bluedrop Solar &amp; Irrigation.</p>
+      <div class="motion-toggle-wrap"><span>Reduce Motion</span><div class="motion-toggle" role="switch" aria-checked="false" aria-label="Toggle reduced motion" tabindex="0"></div></div>
+      <p class="footer-dev">Powered with <span class="heart">&#9829;</span> by <a href="https://blaxium.com" target="_blank" rel="noopener">Blaxium</a></p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/263779695961" id="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="scroll-top" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/solar-calculator.js" defer></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

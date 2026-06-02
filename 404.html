@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | Bluedrop Solar & Irrigation</title>
+  <link rel="icon" type="image/png" href="assets/img/logo/official-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    body { background: var(--near-black); display: flex; flex-direction: column; min-height: 100vh; }
+    .error-page {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 4rem 1.5rem; position: relative; overflow: hidden;
+    }
+    .error-page::before {
+      content: '404'; position: absolute;
+      font-size: clamp(12rem, 30vw, 22rem); font-weight: 800;
+      color: rgba(255,255,255,0.02); font-family: var(--font-accent);
+      pointer-events: none; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); line-height: 1;
+    }
+    .error-icon { font-size: 4rem; color: var(--blue); margin-bottom: 1.5rem; position: relative; z-index: 1; }
+    .error-code {
+      font-size: clamp(3rem, 10vw, 7rem); font-weight: 800;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1; margin-bottom: 0.5rem;
+      font-family: var(--font-accent); position: relative; z-index: 1;
+    }
+    .error-title {
+      font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 700;
+      color: var(--white); margin-bottom: 1rem; position: relative; z-index: 1;
+    }
+    .error-desc {
+      color: rgba(255,255,255,0.55); font-size: 1rem; max-width: 480px;
+      line-height: 1.7; margin-bottom: 2.5rem; position: relative; z-index: 1;
+    }
+    .error-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .quick-links {
+      margin-top: 3rem; position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; max-width: 560px;
+    }
+    .quick-link {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 1rem; color: rgba(255,255,255,0.75);
+      font-size: 0.85rem; font-weight: 600; text-align: center;
+      transition: var(--transition);
+    }
+    .quick-link:hover { background: rgba(26,115,232,0.15); border-color: var(--blue); color: var(--white); transform: translateY(-3px); }
+    .quick-link i { display: block; font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--blue); }
+    @media (max-width: 480px) { .quick-links { grid-template-columns: 1fr 1fr; } .error-actions { flex-direction: column; align-items: center; } }
+  </style>
+</head>
+<body>
+<div class="error-page" role="main">
+  <i class="fa-solid fa-droplet error-icon" aria-hidden="true"></i>
+  <div class="error-code" aria-label="Error 404">404</div>
+  <h1 class="error-title">This page went dry.</h1>
+  <p class="error-desc">The page you are looking for may have moved, been renamed, or no longer exists. Let's get you back on track.</p>
+  <div class="error-actions">
+    <a href="index.html" class="btn-primary"><i class="fa-solid fa-house"></i> Go to Homepage</a>
+    <a href="contact.html" class="btn-outline"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+  </div>
+  <nav class="quick-links" aria-label="Quick links">
+    <a href="services/solar.html" class="quick-link"><i class="fa-solid fa-sun"></i> Solar Systems</a>
+    <a href="services/borehole.html" class="quick-link"><i class="fa-solid fa-droplet"></i> Borehole</a>
+    <a href="services/irrigation.html" class="quick-link"><i class="fa-solid fa-seedling"></i> Irrigation</a>
+    <a href="solar.html" class="quick-link"><i class="fa-solid fa-calculator"></i> Solar Calc</a>
+    <a href="borehole.html" class="quick-link"><i class="fa-solid fa-file-invoice-dollar"></i> Estimator</a>
+    <a href="news/index.html" class="quick-link"><i class="fa-solid fa-newspaper"></i> Blog</a>
+  </nav>
+</div>
+<script src="assets/css/main.css"></script>
+</body>
+</html>

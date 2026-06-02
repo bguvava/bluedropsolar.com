@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Size a Solar System for Your Zimbabwe Home | Bluedrop Blog</title>
+  <meta name="description" content="Step-by-step guide to sizing a solar power system for a Zimbabwean home. Calculate daily load, choose panel wattage, battery Ah, and inverter size.">
+  <link rel="canonical" href="https://www.bluedropsolutions.co.zw/news/solar-system-sizing-guide.html">
+  <link rel="icon" type="image/png" href="../assets/img/logo/official-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Size a Solar System for Your Zimbabwe Home","author":{"@type":"Person","name":"B. Guvava"},"publisher":{"@type":"Organization","name":"Bluedrop Solar & Irrigation","logo":{"@type":"ImageObject","url":"https://www.bluedropsolutions.co.zw/assets/img/logo/official-logo.png"}},"datePublished":"2025-05-01","description":"Step-by-step guide to calculating the correct solar system size for a Zimbabwean home."}</script>
+  <style>
+    .page-hero{background:linear-gradient(135deg,#0A0A0A 0%,#0D1B2A 100%);padding:10rem 0 5rem;position:relative;overflow:hidden;}
+    .page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:var(--white);clip-path:ellipse(60% 100% at 50% 100%);}
+    .page-hero-inner{text-align:center;position:relative;z-index:1;}
+    .breadcrumb{display:flex;align-items:center;gap:0.5rem;justify-content:center;color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:1rem;}
+    .breadcrumb a{color:rgba(255,255,255,0.5);}.breadcrumb a:hover{color:var(--green-light);}.breadcrumb i{font-size:0.65rem;}
+    .blog-cat-badge{display:inline-flex;align-items:center;gap:0.4rem;background:var(--blue);color:#fff;padding:0.35rem 1rem;border-radius:50px;font-size:0.75rem;font-weight:700;margin-bottom:1rem;font-family:var(--font-accent);text-transform:uppercase;}
+    .article-title{font-size:clamp(1.75rem,4vw,3rem);font-weight:800;color:var(--white);margin-bottom:1rem;line-height:1.2;}
+    .article-meta{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;color:rgba(255,255,255,0.5);font-size:0.85rem;}
+    .article-meta span{display:flex;align-items:center;gap:0.35rem;}
+    .article-layout{display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start;}
+    .article-body{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--card-border);box-shadow:var(--shadow-sm);padding:2.5rem;}
+    .article-body h2{font-size:1.4rem;font-weight:800;margin:2rem 0 0.75rem;padding-top:1rem;border-top:1px solid var(--card-border);color:var(--near-black);line-height:1.3;}
+    .article-body h2:first-of-type{margin-top:0;padding-top:0;border-top:none;}
+    .article-body h3{font-size:1.1rem;font-weight:700;margin:1.5rem 0 0.6rem;color:var(--near-black);}
+    .article-body p{color:#444;line-height:1.8;margin-bottom:1rem;font-size:0.97rem;}
+    .article-body ul,.article-body ol{margin:0.75rem 0 1rem 1.5rem;color:#444;line-height:1.8;font-size:0.97rem;}
+    .article-body li{margin-bottom:0.4rem;}
+    .article-body strong{color:var(--near-black);}
+    .info-box{background:rgba(26,115,232,0.05);border:1.5px solid rgba(26,115,232,0.2);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0;}
+    .info-box .info-title{font-weight:700;color:var(--blue);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;}
+    .info-box p,.info-box li{font-size:0.9rem;color:#444;}
+    .tip-box{background:rgba(76,175,80,0.05);border:1.5px solid rgba(76,175,80,0.25);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.5rem 0;}
+    .tip-box .tip-title{font-weight:700;color:var(--green-dark);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;}
+    .tip-box p{font-size:0.9rem;color:#444;margin:0;}
+    .data-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:0.88rem;}
+    .data-table th{background:var(--near-black);color:#fff;padding:0.65rem 0.85rem;text-align:left;font-weight:600;}
+    .data-table td{padding:0.6rem 0.85rem;border-bottom:1px solid var(--card-border);}
+    .data-table tr:last-child td{border-bottom:none;}
+    .data-table tr:nth-child(even) td{background:var(--off-white);}
+    .formula-block{background:var(--near-black);border-radius:var(--radius);padding:1.25rem 1.5rem;margin:1.25rem 0;font-family:var(--font-mono,monospace);font-size:0.9rem;color:var(--green-light);line-height:1.9;}
+    .formula-block span{color:rgba(255,255,255,0.5);font-size:0.78rem;display:block;margin-top:0.25rem;}
+    /* Sidebar */
+    .article-sidebar{position:sticky;top:100px;display:flex;flex-direction:column;gap:1.25rem;}
+    .sidebar-widget{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--card-border);box-shadow:var(--shadow-sm);padding:1.5rem;}
+    .widget-title{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--gray);font-family:var(--font-accent);margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:1px solid var(--card-border);}
+    .toc-link{display:block;padding:0.4rem 0;font-size:0.85rem;color:var(--gray);border-left:2px solid var(--card-border);padding-left:0.75rem;transition:var(--transition);margin-bottom:0.25rem;}
+    .toc-link:hover{color:var(--blue);border-left-color:var(--blue);padding-left:1rem;}
+    .related-post{display:flex;gap:0.75rem;padding:0.75rem 0;border-bottom:1px solid var(--card-border);font-size:0.85rem;}
+    .related-post:last-child{border-bottom:none;}
+    .related-post i{color:var(--blue);margin-top:0.2rem;flex-shrink:0;}
+    .related-post a{color:var(--near-black);font-weight:600;line-height:1.4;}
+    .related-post a:hover{color:var(--blue);}
+    @media(max-width:900px){.article-layout{grid-template-columns:1fr;}.article-sidebar{position:static;}}
+  </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="page-loader" role="status"><img src="../assets/img/water-drop.gif" alt="Loading..." width="80" height="80"><p>Bluedrop — Loading…</p></div>
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo"><img src="../assets/img/logo/official-logo2.png" alt="Bluedrop Solar & Irrigation" width="200" height="40"></a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="../index.html" class="nav-link">Home</a></li><li><a href="../about.html" class="nav-link">About</a></li>
+      <li class="nav-dropdown"><button class="nav-link dropdown-toggle">Services <i class="fa-solid fa-chevron-down chevron"></i></button><ul class="dropdown-menu"><li><a href="../services/solar.html" class="dropdown-item"><i class="fa-solid fa-sun"></i> Solar Systems</a></li><li><a href="../services/borehole.html" class="dropdown-item"><i class="fa-solid fa-droplet"></i> Borehole &amp; Water</a></li><li><a href="../services/irrigation.html" class="dropdown-item"><i class="fa-solid fa-seedling"></i> Irrigation</a></li><li class="dropdown-divider"></li><li><a href="../services.html" class="dropdown-item"><i class="fa-solid fa-grid-2"></i> All Services</a></li></ul></li>
+      <li><a href="../portfolio.html" class="nav-link">Portfolio</a></li>
+      <li class="nav-dropdown"><button class="nav-link dropdown-toggle">Resources <i class="fa-solid fa-chevron-down chevron"></i></button><ul class="dropdown-menu"><li><a href="../solar.html" class="dropdown-item"><i class="fa-solid fa-calculator"></i> Solar Calculator</a></li><li><a href="../borehole.html" class="dropdown-item"><i class="fa-solid fa-file-invoice-dollar"></i> Borehole Estimator</a></li><li class="dropdown-divider"></li><li><a href="index.html" class="dropdown-item"><i class="fa-solid fa-newspaper"></i> Blog &amp; News</a></li></ul></li>
+      <li><a href="index.html" class="nav-link">Blog</a></li><li><a href="../contact.html" class="nav-link">Contact</a></li><li><a href="../assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download class="nav-link nav-cta">Download Profile</a></li>
+    </ul>
+    <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<main id="main">
+  <section class="page-hero"><div class="container"><div class="page-hero-inner" data-aos="fade-up">
+    <nav class="breadcrumb"><a href="../index.html">Home</a><i class="fa-solid fa-chevron-right"></i><a href="index.html">Blog</a><i class="fa-solid fa-chevron-right"></i><span>Solar Sizing Guide</span></nav>
+    <div class="blog-cat-badge"><i class="fa-solid fa-sun"></i> Solar Energy</div>
+    <h1 class="article-title">How to Size a Solar System<br>for Your Zimbabwe Home</h1>
+    <div class="article-meta">
+      <span><i class="fa-solid fa-user-pen"></i> B. Guvava, Bluedrop Technical Team</span>
+      <span><i class="fa-solid fa-clock"></i> 8 min read</span>
+    </div>
+  </div></div></section>
+
+  <section style="padding:5rem 0;background:var(--off-white);"><div class="container">
+    <div class="article-layout">
+      <article class="article-body" data-aos="fade-right" aria-label="Article content">
+
+        <h2>Why Correct Sizing Matters</h2>
+        <p>One of the most common mistakes Zimbabwean solar buyers make is choosing a system that is too small — and then blaming solar energy when it fails to meet their needs. An undersized system means battery depletion, load-shedding of your own appliances, and reduced lifespan for your batteries. An oversized system wastes capital you could spend on something else.</p>
+        <p>Getting the sizing right starts with understanding your daily energy consumption — which appliances you run, their power ratings, and how long you use them each day.</p>
+
+        <h2>Step 1: List All Your Appliances</h2>
+        <p>Write down every electrical appliance you want your solar system to power. For each one, note:</p>
+        <ul>
+          <li><strong>Power rating (Watts)</strong> — usually on a label on the device or in its manual</li>
+          <li><strong>Quantity</strong> — how many of that appliance you have</li>
+          <li><strong>Hours per day</strong> — average daily runtime</li>
+        </ul>
+
+        <div class="info-box">
+          <div class="info-title"><i class="fa-solid fa-circle-info"></i> Typical Appliance Wattages (Zimbabwe Reference)</div>
+          <table class="data-table">
+            <thead><tr><th>Appliance</th><th>Typical Wattage</th><th>Daily Hours</th></tr></thead>
+            <tbody>
+              <tr><td>LED Bulb (9W)</td><td>9 W</td><td>5–8 h</td></tr>
+              <tr><td>TV (42&quot; LED)</td><td>80–120 W</td><td>4–6 h</td></tr>
+              <tr><td>Fridge (200L)</td><td>100–180 W</td><td>8–12 h (compressor cycles)</td></tr>
+              <tr><td>Laptop</td><td>45–90 W</td><td>4–8 h</td></tr>
+              <tr><td>Phone Charger</td><td>5–25 W</td><td>2–4 h</td></tr>
+              <tr><td>Fan (standing)</td><td>45–75 W</td><td>4–8 h</td></tr>
+              <tr><td>DSTV Decoder</td><td>25–40 W</td><td>5–8 h</td></tr>
+              <tr><td>Router / Modem</td><td>10–20 W</td><td>24 h</td></tr>
+              <tr><td>Electric Kettle</td><td>1,500–2,200 W</td><td>0.25–0.5 h</td></tr>
+              <tr><td>Microwave</td><td>800–1,200 W</td><td>0.25–0.5 h</td></tr>
+              <tr><td>Iron</td><td>1,000–2,200 W</td><td>0.5–1 h</td></tr>
+              <tr><td>Geyser (electric)</td><td>2,000–4,000 W</td><td>1–3 h</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:0.5rem;font-size:0.8rem;"><strong>Tip:</strong> Avoid electric geysers, irons, and kettles on solar where possible — they are extremely power-hungry. A solar geyser or gas alternative is far more economical.</p>
+        </div>
+
+        <h2>Step 2: Calculate Your Daily Load (Wh/day)</h2>
+        <p>For each appliance, multiply: <strong>Qty × Watts × Hours/Day</strong> to get Watt-hours per day (Wh/day). Sum all appliances.</p>
+
+        <div class="formula-block">
+          Daily Load (Wh) = Σ (Quantity × Watts × Hours per day)
+          <span>Example: 6 LED bulbs × 9W × 6h = 324 Wh | 1 fridge × 150W × 10h = 1,500 Wh</span>
+        </div>
+
+        <div class="tip-box">
+          <div class="tip-title"><i class="fa-solid fa-lightbulb"></i> Use Our Free Solar Calculator</div>
+          <p>Rather than doing this manually, use our <a href="../solar.html" style="color:var(--blue);font-weight:600;">Solar System Sizing Calculator</a> — enter your appliances and instantly get panel, battery, and inverter recommendations.</p>
+        </div>
+
+        <h2>Step 3: Size Your Solar Panels</h2>
+        <p>Zimbabwe receives an average of <strong>5.5–6 peak sun hours</strong> per day — excellent for solar. To account for system inefficiency (about 20% loss from panels to battery to load), apply a correction factor:</p>
+
+        <div class="formula-block">
+          Panel Wattage = Daily Load (Wh) ÷ 0.80 ÷ Peak Sun Hours
+          <span>Example: 3,000 Wh ÷ 0.80 ÷ 5.5h ≈ 682W of panels needed</span>
+        </div>
+
+        <p>Round up to the nearest standard panel size. A common configuration would be <strong>4 × 200W panels = 800W</strong> to comfortably cover this load.</p>
+
+        <h2>Step 4: Size Your Battery Bank</h2>
+        <p>Your battery bank must store enough energy to power your home for <strong>2 days of autonomy</strong> (in case of extended cloudy periods), at a maximum <strong>50% depth of discharge (DoD)</strong> to protect battery life.</p>
+
+        <div class="formula-block">
+          Battery Capacity (Ah) = (Daily Load × Days) ÷ (Voltage × DoD)
+          <span>Example: (3,000 Wh × 2 days) ÷ (24V × 0.5) = 500 Ah at 24V</span>
+        </div>
+
+        <p>Common system voltages are <strong>12V, 24V, or 48V</strong>. Larger systems should use 48V for efficiency. Lead-acid batteries are cheaper upfront; LiFePO₄ lithium batteries last 3–5× longer and are better value long-term.</p>
+
+        <h2>Step 5: Choose Your Inverter</h2>
+        <p>Your inverter must handle the <strong>peak simultaneous load</strong> — what runs all at once at the worst moment. Add 25% headroom:</p>
+
+        <div class="formula-block">
+          Inverter Size (VA) = Peak Simultaneous Load (W) × 1.25
+          <span>Example: Fridge (150W) + TV (100W) + Lights (60W) + Laptop (60W) = 370W peak → 463VA → choose a 500VA or larger inverter</span>
+        </div>
+
+        <div class="info-box">
+          <div class="info-title"><i class="fa-solid fa-triangle-exclamation"></i> Watch Out for Startup Surge</div>
+          <p>Motor-driven appliances (fridges, pumps, air conditioners) draw 3–7× their rated wattage at startup. Always factor this in when sizing your inverter, or use a soft-start inverter.</p>
+        </div>
+
+        <h2>Summary: Quick Reference Formula</h2>
+        <table class="data-table">
+          <thead><tr><th>Component</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Daily Load</strong></td><td>Σ (Qty × W × Hours)</td></tr>
+            <tr><td><strong>Solar Panels</strong></td><td>Daily Load ÷ 0.8 ÷ Peak Sun Hours</td></tr>
+            <tr><td><strong>Battery (Ah)</strong></td><td>(Load × Days) ÷ (Volts × DoD)</td></tr>
+            <tr><td><strong>Inverter (VA)</strong></td><td>Peak Load × 1.25</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Get a Professional Load Assessment</h2>
+        <p>While this guide gives you a solid starting point, every home is different. Bluedrop offers <strong>free professional load assessments</strong> where our engineers visit your property, measure your actual consumption, and design a system tailored precisely to your needs — with a formal written quotation.</p>
+        <p><a href="../contact.html" style="color:var(--blue);font-weight:600;">Contact us</a> or use our <a href="../solar.html" style="color:var(--blue);font-weight:600;">Solar Calculator</a> to start your sizing online.</p>
+
+      </article>
+
+      <aside class="article-sidebar" data-aos="fade-left">
+        <div class="sidebar-widget">
+          <div class="widget-title">In This Article</div>
+          <a href="#" class="toc-link">Why Correct Sizing Matters</a>
+          <a href="#" class="toc-link">Step 1: List Appliances</a>
+          <a href="#" class="toc-link">Step 2: Daily Load (Wh/day)</a>
+          <a href="#" class="toc-link">Step 3: Solar Panels</a>
+          <a href="#" class="toc-link">Step 4: Battery Bank</a>
+          <a href="#" class="toc-link">Step 5: Inverter</a>
+          <a href="#" class="toc-link">Summary Formulas</a>
+        </div>
+        <div class="sidebar-widget" style="background:var(--near-black);">
+          <div class="widget-title" style="color:rgba(255,255,255,0.4);">Free Tool</div>
+          <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-bottom:1rem;line-height:1.65;">Use our interactive Solar Calculator to size your system instantly.</p>
+          <a href="../solar.html" class="btn-primary" style="display:flex;justify-content:center;gap:0.5rem;border-radius:50px;padding:0.7rem 1rem;font-size:0.88rem;"><i class="fa-solid fa-calculator"></i> Launch Calculator</a>
+        </div>
+        <div class="sidebar-widget">
+          <div class="widget-title">Related Articles</div>
+          <div class="related-post"><i class="fa-solid fa-droplet"></i><div><a href="borehole-drilling-zimbabwe.html">Borehole Drilling in Zimbabwe: What You Need to Know</a></div></div>
+          <div class="related-post"><i class="fa-solid fa-seedling"></i><div><a href="drip-vs-flood-irrigation.html">Drip vs. Flood Irrigation: Which Saves More Water?</a></div></div>
+        </div>
+        <div class="sidebar-widget">
+          <div class="widget-title">Get a Solar Quote</div>
+          <a href="https://wa.me/263779695961?text=Hello%20Bluedrop%2C%20I%20read%20your%20solar%20sizing%20guide%20and%20would%20like%20a%20quote." target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:0.5rem;background:#25D366;color:#fff;padding:0.7rem 1rem;border-radius:50px;font-weight:600;font-size:0.88rem;text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+        </div>
+      </aside>
+    </div>
+  </div></section>
+
+  <section id="cta-banner"><div class="container"><div class="cta-inner" data-aos="fade-up">
+    <h2 class="cta-title">Ready to Size Your System?</h2>
+    <p class="cta-sub">Use our free calculator or contact Bluedrop for a professional load assessment.</p>
+    <div class="cta-actions">
+      <a href="../solar.html" class="btn-primary"><i class="fa-solid fa-calculator"></i> Solar Calculator</a>
+      <a href="../assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download class="btn-outline"><i class="fa-solid fa-download"></i> Download Profile</a>
+    </div>
+  </div></div></section>
+</main>
+<footer><div class="container"><div class="footer-grid">
+  <div class="footer-brand"><a href="../index.html"><img src="../assets/img/logo/official-logo2.png" alt="Bluedrop" class="footer-logo" width="180" height="36" loading="lazy"></a><p>Solar and water infrastructure for Zimbabwe.</p><div class="footer-social"><a href="https://www.facebook.com/share/1AxCgVs722/" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/bluedropsolar_irrigation" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-instagram"></i></a><a href="https://wa.me/263779695961" target="_blank" rel="noopener" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a></div></div>
+  <div><h3 class="footer-heading">Services</h3><ul class="footer-links"><li><a href="../services/solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Systems</a></li><li><a href="../services/borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole</a></li><li><a href="../services/irrigation.html"><i class="fa-solid fa-chevron-right"></i> Irrigation</a></li></ul></div>
+  <div><h3 class="footer-heading">Resources</h3><ul class="footer-links"><li><a href="../solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Calculator</a></li><li><a href="../borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole Estimator</a></li><li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Blog</a></li></ul></div>
+  <div><h3 class="footer-heading">Contact</h3><div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+263779695961">+263 77 969 5961</a></span></div><div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:sales@bluedropsolar.com">sales@bluedropsolar.com</a></span></div></div>
+</div><div class="footer-bottom"><p class="footer-copy">&copy; <span id="year"></span> Bluedrop Solar &amp; Irrigation.</p><p class="footer-dev">Powered with <span class="heart">&#9829;</span> by <a href="https://blaxium.com" target="_blank" rel="noopener">Blaxium</a></p></div></div></footer>
+<a href="https://wa.me/263779695961" id="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="scroll-top" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>

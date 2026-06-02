@@ -1,0 +1,37 @@
+# ============================================================
+# REDIRECT OLD DOMAIN TO NEW DOMAIN
+# Place this file in the root directory of bluedropsolutions.co.zw
+# ============================================================
+
+# Enable RewriteEngine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Force HTTPS (if not already)
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Redirect all traffic from bluedropsolutions.co.zw to bluedropsolar.com
+    # This preserves the URL path (e.g., /about.html redirects to bluedropsolar.com/about.html)
+    RewriteCond %{HTTP_HOST} ^(www\.)?bluedropsolutions\.co\.zw$ [NC]
+    RewriteRule ^(.*)$ https://www.bluedropsolar.com/$1 [R=301,L]
+</IfModule>
+
+# Alternative: If mod_rewrite is not available, use Redirect directive
+# Uncomment the line below and comment out the RewriteRule section above
+# Redirect 301 / https://www.bluedropsolar.com/
+
+# ============================================================
+# ADDITIONAL CONFIGURATION
+# ============================================================
+
+# Set UTF-8 encoding
+AddDefaultCharset UTF-8
+
+# Prevent directory listing
+Options -Indexes
+
+# Custom error documents (optional)
+# ErrorDocument 404 https://www.bluedropsolar.com/404.html
+# ErrorDocument 500 https://www.bluedropsolar.com/404.html

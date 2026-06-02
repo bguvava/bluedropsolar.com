@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Bluedrop Solar & Irrigation Zimbabwe</title>
+  <meta name="description" content="Learn about Bluedrop Solar & Irrigation — Zimbabwe's trusted provider of solar energy, borehole drilling, and water infrastructure solutions. Our story, values, and team.">
+  <link rel="canonical" href="https://www.bluedropsolutions.co.zw/about.html">
+  <meta property="og:title" content="About Bluedrop Solar & Irrigation">
+  <meta property="og:description" content="Our story, mission, vision, values, and the team behind Zimbabwe's solar and water solutions.">
+  <meta property="og:image" content="assets/img/logo/official-logo.png">
+  <link rel="icon" type="image/png" href="assets/img/logo/official-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    /* ── Page Hero ── */
+    .page-hero {
+      background: var(--grad-hero); padding: 10rem 0 5rem;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+      background: var(--white); clip-path: ellipse(60% 100% at 50% 100%);
+    }
+    .page-hero-inner { text-align: center; position: relative; z-index: 1; }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 0.5rem; justify-content: center;
+      color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-bottom: 1rem;
+      font-family: var(--font-accent);
+    }
+    .breadcrumb a { color: rgba(255,255,255,0.5); }
+    .breadcrumb a:hover { color: var(--green-light); }
+    .breadcrumb i { font-size: 0.65rem; }
+    .page-hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800;
+      color: var(--white); margin-bottom: 1rem; line-height: 1.2;
+    }
+    .page-hero-desc { color: rgba(255,255,255,0.7); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+    /* ── Story ── */
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .story-img-wrap {
+      border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--grad-hero); min-height: 400px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .story-img-icon { font-size: 6rem; color: rgba(76,175,80,0.3); }
+    .story-text h2 { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2; }
+    .story-text p { color: var(--gray); line-height: 1.8; margin-bottom: 1rem; }
+    .story-highlights { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    .story-highlight {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.75rem 1rem; background: var(--off-white);
+      border-radius: 10px; border-left: 3px solid var(--blue);
+    }
+    .story-highlight i { color: var(--blue); margin-top: 0.2rem; flex-shrink: 0; }
+    .story-highlight span { font-size: 0.9rem; color: #444; }
+
+    /* ── Mission Vision Cards ── */
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .mv-card {
+      padding: 2.5rem 2rem; border-radius: var(--radius-lg);
+      position: relative; overflow: hidden;
+    }
+    .mv-card.mission { background: var(--near-black); }
+    .mv-card.vision  { background: var(--grad-hero); border: 1px solid rgba(76,175,80,0.2); }
+    .mv-label {
+      font-family: var(--font-accent); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .mv-card.mission .mv-label { color: var(--blue); }
+    .mv-card.vision  .mv-label { color: var(--green-light); }
+    .mv-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .mv-card.mission .mv-icon { color: rgba(26,115,232,0.6); }
+    .mv-card.vision  .mv-icon { color: rgba(76,175,80,0.6); }
+    .mv-title { font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: 1rem; }
+    .mv-text { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.75; }
+
+    /* ── Why Choose ── */
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; }
+    .why-card {
+      background: var(--off-white); border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem; border: 1px solid var(--card-border);
+      transition: var(--transition); text-align: center;
+    }
+    .why-card:hover { background: var(--white); box-shadow: var(--shadow-md); border-color: var(--blue); transform: translateY(-4px); }
+    .why-icon { font-size: 2rem; color: var(--blue); margin-bottom: 1rem; }
+    .why-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .why-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+
+    /* ── Team ── */
+    .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .team-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .team-avatar {
+      height: 220px; background: var(--grad-hero);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .team-avatar i { font-size: 5rem; color: rgba(255,255,255,0.15); }
+    .team-body { padding: 1.5rem; }
+    .team-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .team-role { color: var(--blue); font-size: 0.85rem; font-weight: 600; font-family: var(--font-accent); letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+    .team-bio  { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .story-grid, .mv-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="page-loader" role="status" aria-label="Loading">
+  <img src="assets/img/water-drop.gif" alt="Loading..." width="80" height="80">
+  <p>Bluedrop &mdash; Loading&hellip;</p>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><img src="assets/img/logo/official-logo2.png" alt="Bluedrop Solar & Irrigation" width="200" height="40"></a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html"   class="nav-link">Home</a></li>
+      <li><a href="about.html"   class="nav-link">About</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-link dropdown-toggle">Services <i class="fa-solid fa-chevron-down chevron"></i></button>
+        <ul class="dropdown-menu">
+          <li><a href="services/solar.html"      class="dropdown-item"><i class="fa-solid fa-sun"></i> Solar Systems</a></li>
+          <li><a href="services/borehole.html"   class="dropdown-item"><i class="fa-solid fa-droplet"></i> Borehole &amp; Water</a></li>
+          <li><a href="services/irrigation.html" class="dropdown-item"><i class="fa-solid fa-seedling"></i> Irrigation Systems</a></li>
+          <li class="dropdown-divider"></li>
+          <li><a href="services.html"            class="dropdown-item"><i class="fa-solid fa-grid-2"></i> All Services</a></li>
+        </ul>
+      </li>
+      <li><a href="portfolio.html"   class="nav-link">Portfolio</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-link dropdown-toggle">Resources <i class="fa-solid fa-chevron-down chevron"></i></button>
+        <ul class="dropdown-menu">
+          <li><a href="solar.html"      class="dropdown-item"><i class="fa-solid fa-calculator"></i> Solar Calculator</a></li>
+          <li><a href="borehole.html"   class="dropdown-item"><i class="fa-solid fa-file-invoice-dollar"></i> Borehole Estimator</a></li>
+          <li class="dropdown-divider"></li>
+          <li><a href="news/index.html" class="dropdown-item"><i class="fa-solid fa-newspaper"></i> Blog &amp; News</a></li>
+        </ul>
+      </li>
+      <li><a href="news/index.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html"    class="nav-link">Contact</a></li>
+      <li><a href="assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download class="nav-link nav-cta">Download Profile</a></li>
+    </ul>
+    <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- Page Hero -->
+  <section class="page-hero" aria-label="About us hero">
+    <div class="container">
+      <div class="page-hero-inner" data-aos="fade-up">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>About Us</span>
+        </nav>
+        <h1 class="page-hero-title">About <span style="color:var(--green-light)">Bluedrop</span></h1>
+        <p class="page-hero-desc">A Zimbabwean company built on integrity, driven by sustainability, and powered by innovation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section style="padding:6rem 0; background:var(--white);" aria-labelledby="story-title">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img-wrap" data-aos="fade-right">
+          <img src="assets/img/roof-panels.png" alt="Roof solar panels installation" style="width:100%; height:100%; object-fit:cover; border-radius:var(--radius-lg);" />
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,115,232,0.15),rgba(76,175,80,0.15));border-radius:var(--radius-lg);"></div>
+          <div style="position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;background:rgba(10,10,10,0.7);backdrop-filter:blur(8px);border-radius:10px;padding:1rem 1.25rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <i class="fa-solid fa-location-dot" style="color:var(--green-light)"></i>
+              <span style="color:var(--white);font-size:0.9rem;font-weight:600;">Proudly serving Zimbabwe</span>
+            </div>
+          </div>
+        </div>
+        <div class="story-text" data-aos="fade-left">
+          <p class="section-label"><i class="fa-solid fa-book-open"></i> Our Story</p>
+          <h2 id="story-title">Built for Zimbabwe&rsquo;s<br><span style="color:var(--blue)">Real Challenges</span></h2>
+          <p>Bluedrop Solar &amp; Irrigation was founded with one purpose: to solve two of Zimbabwe's most persistent infrastructure gaps &mdash; unreliable electricity and inconsistent water supply. We saw communities, farms, and businesses struggling daily, and we decided to be part of the solution.</p>
+          <p>From our first solar installation to multi-borehole farm projects, every engagement has been guided by our commitment to quality, transparency, and outcomes that last. We don't just install equipment &mdash; we deliver energy independence and water security.</p>
+          <p>Today, Bluedrop serves homes, businesses, educational institutions, healthcare facilities, and agricultural operations across Zimbabwe, providing tailored systems that work in local conditions.</p>
+          <div class="story-highlights">
+            <div class="story-highlight"><i class="fa-solid fa-check-circle"></i><span>Over 150 completed projects across residential, commercial, and agricultural sectors</span></div>
+            <div class="story-highlight"><i class="fa-solid fa-check-circle"></i><span>Systems designed specifically for Zimbabwe's climate, grid conditions, and geology</span></div>
+            <div class="story-highlight"><i class="fa-solid fa-check-circle"></i><span>Full project lifecycle support: from consultation and design through installation and maintenance</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section style="padding:5rem 0; background:var(--off-white);" aria-labelledby="mv-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label"><i class="fa-solid fa-compass"></i> Direction</p>
+        <h2 class="section-title" id="mv-title">Mission &amp; <span>Vision</span></h2>
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card mission" data-aos="fade-right">
+          <p class="mv-label">Our Mission</p>
+          <i class="fa-solid fa-bullseye mv-icon" aria-hidden="true"></i>
+          <h3 class="mv-title">What We Set Out to Do</h3>
+          <p class="mv-text">To provide reliable, sustainable, and cost-effective solar and water infrastructure solutions that improve everyday life, support productivity, and empower communities and businesses across Zimbabwe.</p>
+        </div>
+        <div class="mv-card vision" data-aos="fade-left">
+          <p class="mv-label">Our Vision</p>
+          <i class="fa-solid fa-eye mv-icon" aria-hidden="true"></i>
+          <h3 class="mv-title">Where We Are Heading</h3>
+          <p class="mv-text">To become one of Zimbabwe&rsquo;s most trusted and innovative providers of renewable energy and water infrastructure solutions, delivering systems that contribute to long-term national development and sustainability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Values -->
+  <section id="values" style="background:var(--white);" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label"><i class="fa-solid fa-star"></i> Our Values</p>
+        <h2 class="section-title" id="values-title">The Principles Behind <span>Every Project</span></h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card" data-aos="fade-up" data-aos-delay="0"><div class="value-icon"><i class="fa-solid fa-handshake"></i></div><h3 class="value-title">Integrity</h3><p class="value-desc">Honesty, transparency, and accountability in every engagement. No surprises. No hidden costs.</p></div>
+        <div class="value-card" data-aos="fade-up" data-aos-delay="100"><div class="value-icon"><i class="fa-solid fa-award"></i></div><h3 class="value-title">Professionalism</h3><p class="value-desc">High standards in communication, workmanship, project execution, and customer support every time.</p></div>
+        <div class="value-card" data-aos="fade-up" data-aos-delay="200"><div class="value-icon"><i class="fa-solid fa-leaf"></i></div><h3 class="value-title">Sustainability</h3><p class="value-desc">Environmentally responsible, long-term solutions that create lasting value for people and ecosystems.</p></div>
+        <div class="value-card" data-aos="fade-up" data-aos-delay="300"><div class="value-icon"><i class="fa-solid fa-lightbulb"></i></div><h3 class="value-title">Innovation</h3><p class="value-desc">Continuously seeking practical, efficient ways to solve water infrastructure and energy challenges.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section style="padding:5rem 0; background:var(--off-white);" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label"><i class="fa-solid fa-trophy"></i> Why Bluedrop</p>
+        <h2 class="section-title" id="why-title">What Sets <span>Us Apart</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" data-aos="fade-up" data-aos-delay="0"><i class="fa-solid fa-certificate why-icon"></i><h3 class="why-title">Proven Experience</h3><p class="why-desc">Years of hands-on project delivery across residential, commercial, and agricultural sectors throughout Zimbabwe.</p></div>
+        <div class="why-card" data-aos="fade-up" data-aos-delay="100"><i class="fa-solid fa-gears why-icon"></i><h3 class="why-title">Efficient Processes</h3><p class="why-desc">Streamlined workflows from survey to installation to handover minimise downtime and disruption for clients.</p></div>
+        <div class="why-card" data-aos="fade-up" data-aos-delay="200"><i class="fa-solid fa-users why-icon"></i><h3 class="why-title">Professional Team</h3><p class="why-desc">Skilled, trained technicians backed by a responsive management team committed to client satisfaction.</p></div>
+        <div class="why-card" data-aos="fade-up" data-aos-delay="300"><i class="fa-solid fa-microchip why-icon"></i><h3 class="why-title">Technology-Driven</h3><p class="why-desc">We use modern equipment, hydrogeological tools, and data-backed design to deliver reliable systems.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section style="padding:5rem 0; background:var(--white);" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label"><i class="fa-solid fa-users"></i> Meet the Team</p>
+        <h2 class="section-title" id="team-title">The People Behind <span>Bluedrop</span></h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="team-avatar"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></div>
+          <div class="team-body">
+            <h3 class="team-name">Management Team</h3>
+            <p class="team-role">Executive Leadership</p>
+            <p class="team-bio">Guiding Bluedrop's strategic direction, client relationships, and quality assurance across all project categories.</p>
+          </div>
+        </div>
+        <div class="team-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#0D1B2A,#1A2A1A);"><i class="fa-solid fa-solar-panel" aria-hidden="true" style="font-size:4rem;color:rgba(26,115,232,0.3)"></i></div>
+          <div class="team-body">
+            <h3 class="team-name">Solar Engineering</h3>
+            <p class="team-role">Solar Installation &amp; Design</p>
+            <p class="team-bio">Certified solar technicians handling system design, load assessment, installation, and ongoing maintenance.</p>
+          </div>
+        </div>
+        <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#0A1A0A,#1A2820);"><i class="fa-solid fa-droplet" aria-hidden="true" style="font-size:4rem;color:rgba(76,175,80,0.3)"></i></div>
+          <div class="team-body">
+            <h3 class="team-name">Water Infrastructure</h3>
+            <p class="team-role">Drilling &amp; Irrigation Team</p>
+            <p class="team-bio">Experienced hydrogeologists and drilling operators delivering precise borehole and irrigation infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Client Logo Carousel ───────────────────────────────── -->
+  <div class="clients-section" aria-label="Our clients">
+    <div class="container">
+      <p class="clients-label"><i class="fa-solid fa-handshake"></i> &nbsp; Our Footprint of Trust</p>
+    </div>
+    <div class="clients-track-wrap">
+      <div class="clients-track" aria-hidden="true">
+        <!-- Logos sourced from assets/img/clients/ -->
+        <div class="client-logo-item"><img src="assets/img/clients/Aquifer .png" alt="Aquifer"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/fbc.png" alt="FBC"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/KFHI.png" alt="KFHI"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/NMS.png" alt="NMS"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/shekinah.png" alt="Shekinah"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/SMM.png" alt="SMM"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/SUCPASSGOLD.png" alt="SUC PASSGOLD"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/zIMSONA.png" alt="ZIMSONA"></div>
+        <!-- duplicate for seamless marquee -->
+        <div class="client-logo-item"><img src="assets/img/clients/Aquifer .png" alt="Aquifer"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/fbc.png" alt="FBC"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/KFHI.png" alt="KFHI"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/NMS.png" alt="NMS"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/shekinah.png" alt="Shekinah"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/SMM.png" alt="SMM"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/SUCPASSGOLD.png" alt="SUC PASSGOLD"></div>
+        <div class="client-logo-item"><img src="assets/img/clients/zIMSONA.png" alt="ZIMSONA"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section id="cta-banner">
+    <div class="container"><div class="cta-inner" data-aos="fade-up">
+      <h2 class="cta-title">Let&rsquo;s Build Something That Lasts</h2>
+      <p class="cta-sub">Speak with our team about your solar or water infrastructure needs.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/263779695961?text=Hello%20Bluedrop%2C%20I%20would%20like%20a%20consultation." class="btn-whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+        <a href="contact.html" class="btn-outline"><i class="fa-solid fa-envelope"></i> Send Enquiry</a>
+      </div>
+    </div></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="assets/img/logo/official-logo2.png" alt="Bluedrop" class="footer-logo" width="180" height="36" loading="lazy"></a>
+        <p>Reliable solar and water infrastructure solutions for Zimbabwe.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/1AxCgVs722/" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/bluedropsolar_irrigation" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://linkedin.com/company/bluedropsolutions" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://wa.me/263779695961" target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+          <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+          <li><a href="portfolio.html"><i class="fa-solid fa-chevron-right"></i> Portfolio</a></li>
+          <li><a href="news/index.html"><i class="fa-solid fa-chevron-right"></i> Blog</a></li>
+          <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+          <li><a href="assets/doc/Bluedrop - Solar &amp; Irrigation Company Profile.pdf" download><i class="fa-solid fa-chevron-right"></i> Download Profile</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Services</h3>
+        <ul class="footer-links">
+          <li><a href="services/solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Systems</a></li>
+          <li><a href="services/borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole &amp; Water</a></li>
+          <li><a href="services/irrigation.html"><i class="fa-solid fa-chevron-right"></i> Irrigation</a></li>
+          <li><a href="solar.html"><i class="fa-solid fa-chevron-right"></i> Solar Calculator</a></li>
+          <li><a href="borehole.html"><i class="fa-solid fa-chevron-right"></i> Borehole Estimator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Contact</h3>
+        <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+263779695961">+263 77 969 5961</a></span></div>
+        <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+263715204072">+263 715 204 072</a></span></div>
+        <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:sales@bluedropsolar.com">sales@bluedropsolar.com</a></span></div>
+        <div class="footer-contact-item"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i><span><a href="https://wa.me/263779695961" target="_blank" rel="noopener">WhatsApp Us</a></span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="year"></span> Bluedrop Solar &amp; Irrigation. All rights reserved.</p>
+      <div class="motion-toggle-wrap"><span>Reduce Motion</span><div class="motion-toggle" role="switch" aria-checked="false" aria-label="Toggle reduced motion" tabindex="0"></div></div>
+      <p class="footer-dev">Powered with <span class="heart">&#9829;</span> by <a href="https://blaxium.com" target="_blank" rel="noopener">Blaxium</a></p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/263779695961" id="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="scroll-top" aria-label="Scroll to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
